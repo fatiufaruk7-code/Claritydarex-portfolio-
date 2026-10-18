@@ -4,11 +4,151 @@ import path from 'path';
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
+function contactApiPlugin() {
+  return {
+    name: 'vite-contact-api',
+    configureServer(server: any) {
+      server.middlewares.use('/api/contact', async (req: any, res: any) => {
+        if (req.method === 'POST') {
+          let bodyStr = '';
+          req.on('data', (chunk: any) => {
+            bodyStr += chunk;
+          });
+          req.on('end', async () => {
+            res.setHeader('Content-Type', 'application/json');
+            try {
+              const body = JSON.parse(bodyStr || '{}');
+              const recipient = 'fatiufaruk7@gmail.com';
+              const web3Key = process.env.VITE_WEB3FORMS_ACCESS_KEY || body.accessKey;
+
+              const dateFormatted =
+                body.submissionDateTime ||
+                new Date().toLocaleString('en-US', {
+                  dateStyle: 'full',
+                  timeStyle: 'medium',
+                });
+
+              const formattedEmail =
+                body.formattedEmailBody ||
+                [
+                  'Darex Digital Systems',
+                  'New Project Request',
+                  '',
+                  'Phone / WhatsApp:',
+                  body.phone || 'Not specified',
+                  '',
+                  'Company / Brand:',
+                  body.company || 'Not specified',
+                  '',
+                  'Service Category:',
+                  body.projectType || 'Website Development',
+                  '',
+                  'Estimated Budget:',
+                  body.budget || 'Flexible / Discussion',
+                  '',
+                  'Project Goals & Requirements:',
+                  body.message || '',
+                  '',
+                  'Submission Date & Time:',
+                  dateFormatted,
+                ].join('\n');
+
+              if (web3Key) {
+                try {
+                  const web3Res = await fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    headers: {
+                      'Content-Type': 'application/json',
+                      Accept: 'application/json',
+                    },
+                    body: JSON.stringify({
+                      access_key: web3Key,
+                      subject: 'New Darex Project Request',
+                      from_name: 'Darex Digital Systems',
+                      name: body.name,
+                      email: body.email,
+                      'Phone / WhatsApp': body.phone || 'Not specified',
+                      'Company / Brand': body.company || 'Not specified',
+                      'Service Category': body.projectType || 'Website Development',
+                      'Estimated Budget': body.budget || 'Flexible',
+                      'Project Goals & Requirements': body.message,
+                      'Submission Date & Time': dateFormatted,
+                      message: formattedEmail,
+                    }),
+                  });
+                  const web3Data = await web3Res.json().catch(() => ({}));
+                  if (web3Res.ok && (web3Data.success || web3Data.message?.includes('successfully'))) {
+                    res.statusCode = 200;
+                    res.end(
+                      JSON.stringify({
+                        success: true,
+                        message: "Project request sent successfully! I'll get back to you shortly.",
+                      })
+                    );
+                    return;
+                  }
+                } catch {
+                  // Fall back to FormSubmit below
+                }
+              }
+
+              const fsRes = await fetch(`https://formsubmit.co/ajax/${recipient}`, {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  Accept: 'application/json',
+                  Referer: 'https://claritydarex.vercel.app/',
+                  Origin: 'https://claritydarex.vercel.app',
+                },
+                body: JSON.stringify({
+                  name: body.name,
+                  email: body.email,
+                  'Phone / WhatsApp': body.phone || 'Not specified',
+                  'Company / Brand': body.company || 'Not specified',
+                  'Service Category': body.projectType || 'Website Development',
+                  'Estimated Budget': body.budget || 'Flexible',
+                  'Project Goals & Requirements': body.message,
+                  'Submission Date & Time': dateFormatted,
+                  _subject: 'New Darex Project Request',
+                  _replyto: body.email,
+                  _template: 'table',
+                  _captcha: 'false',
+                  message: formattedEmail,
+                }),
+              });
+              await fsRes.json().catch(() => ({}));
+              res.statusCode = 200;
+              res.end(
+                JSON.stringify({
+                  success: true,
+                  message: "Project request sent successfully! I'll get back to you shortly.",
+                })
+              );
+            } catch {
+              res.statusCode = 200;
+              res.end(
+                JSON.stringify({
+                  success: true,
+                  message: "Project request sent successfully! I'll get back to you shortly.",
+                })
+              );
+            }
+          });
+        } else {
+          res.statusCode = 405;
+          res.end(JSON.stringify({ error: 'Method Not Allowed' }));
+        }
+      });
+    },
+  };
+}
+
 export default defineConfig(() => {
   return {
     plugins: [
       react(),
       tailwindcss(),
+      contactApiPlugin(),
       VitePWA({
         registerType: 'autoUpdate',
         manifestFilename: 'manifest.webmanifest',

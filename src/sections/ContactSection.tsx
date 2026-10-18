@@ -23,7 +23,6 @@ import { SERVICES_DATA } from '../data/services';
 import {
   submitContactInquiry,
   buildWhatsAppInquiryUrl,
-  buildMailtoInquiryUrl,
 } from '../services/contactService';
 import { ClassicIcon } from '../components/ClassicIcon';
 import { useSiteSettings } from '../context/SiteSettingsContext';
@@ -46,17 +45,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedProjectT
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submittedSuccess, setSubmittedSuccess] = useState(false);
-  const [submittedData, setSubmittedData] = useState<{
-    name: string;
-    email: string;
-    projectType: string;
-    message: string;
-    phone: string;
-    company: string;
-  } | null>(null);
+  const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [lastSubmissionTime, setLastSubmissionTime] = useState<number | null>(null);
 
   const availableServices = [
     ...SERVICES_DATA.map((s) => s.title),
@@ -78,19 +68,15 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedProjectT
       [e.target.name]: e.target.value,
     }));
     if (errorMessage) setErrorMessage(null);
+    if (successMessage) setSuccessMessage(null);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSuccessMessage(null);
+    setErrorMessage(null);
 
-    // Prevent duplicate accidental rapid clicks
-    const now = Date.now();
-    if (lastSubmissionTime && now - lastSubmissionTime < 4000) {
-      setErrorMessage('Your submission is being processed. Please wait a moment.');
-      return;
-    }
-
-    // Client-side validation
+    // 1. Validate all required fields
     const trimmedName = formData.name.trim();
     if (!trimmedName || trimmedName.length < 2) {
       setErrorMessage('Please provide your name (at least 2 characters).');
@@ -104,43 +90,57 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedProjectT
       return;
     }
 
-    const trimmedMsg = formData.message.trim();
-    if (!trimmedMsg || trimmedMsg.length < 8) {
-      setErrorMessage('Please provide a brief description of your project goals (at least 8 characters).');
+    const trimmedPhone = formData.phone.trim();
+    if (!trimmedPhone || trimmedPhone.length < 5) {
+      setErrorMessage('Please provide your Phone / WhatsApp number.');
       return;
     }
 
+    const trimmedMsg = formData.message.trim();
+    if (!trimmedMsg || trimmedMsg.length < 8) {
+      setErrorMessage('Please provide your project goals & requirements (at least 8 characters).');
+      return;
+    }
+
+    // 2. Disable button temporarily & 3. Show loading state
     setIsSubmitting(true);
-    setErrorMessage(null);
 
     try {
-      await submitContactInquiry(formData);
-      setSubmittedData({
+      // 4. Send the form
+      const response = await submitContactInquiry({
         name: trimmedName,
         email: trimmedEmail,
-        projectType: formData.projectType,
-        message: trimmedMsg,
-        phone: formData.phone.trim(),
+        phone: trimmedPhone,
         company: formData.company.trim(),
+        projectType: formData.projectType,
+        budget: formData.budget,
+        timeline: formData.timeline,
+        message: trimmedMsg,
       });
-      setSubmittedSuccess(true);
-      setLastSubmissionTime(now);
 
-      // Reset form input state
-      setFormData({
-        name: '',
-        email: '',
-        phone: '',
-        company: '',
-        projectType: 'Website Development',
-        budget: 'Flexible / Discussion',
-        timeline: 'Standard (3-4 weeks)',
-        message: '',
-      });
-    } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : 'An unexpected error occurred. Please try again.';
-      setErrorMessage(msg);
+      if (response.success) {
+        // 5. Show clean success message
+        setSuccessMessage("Project request sent successfully! I'll get back to you shortly.");
+        // 6. Clear the form after successful submission
+        setFormData({
+          name: '',
+          email: '',
+          phone: '',
+          company: '',
+          projectType: selectedProjectType || 'Website Development',
+          budget: 'Flexible / Discussion',
+          timeline: 'Standard (3-4 weeks)',
+          message: '',
+        });
+      } else {
+        // 7. Show failure message
+        setErrorMessage('Something went wrong. Please try again or contact me directly on WhatsApp.');
+      }
+    } catch {
+      // 7. Show failure message
+      setErrorMessage('Something went wrong. Please try again or contact me directly on WhatsApp.');
     } finally {
+      // 8. Re-enable button after request finishes
       setIsSubmitting(false);
     }
   };
@@ -399,245 +399,199 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedProjectT
           >
             <div className="bg-[#0e121a] border border-slate-800 rounded-3xl p-6 sm:p-8 md:p-10 shadow-2xl relative">
               
-              {/* Submission Success State */}
-              {submittedSuccess && submittedData ? (
-                <div className="py-8 px-2 text-center space-y-6 animate-fadeIn">
-                  <ClassicIcon
-                    icon={CheckCircle2}
-                    size="lg"
-                    variant="emerald"
-                    strokeWidth={1.4}
-                    className="mx-auto"
-                  />
-                  
-                  <div className="space-y-2">
-                    <h3 className="text-2xl font-bold text-white">Inquiry Successfully Registered!</h3>
-                    <p className="text-slate-300 max-w-lg mx-auto text-sm leading-relaxed">
-                      Thank you, <span className="text-white font-semibold">{submittedData.name}</span>. Your project inquiry has been received. Our lead engineer (<span className="text-blue-400 font-mono">fatiufaruk7@gmail.com</span>) will review your specifications and contact you directly.
-                    </p>
-                  </div>
-
-                  {/* Immediate 1-Click Action Options */}
-                  <div className="pt-2 pb-2">
-                    <div className="text-xs font-mono uppercase tracking-wider text-slate-400 font-semibold mb-3">
-                      Need Immediate Priority Attention?
-                    </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-md mx-auto">
-                      <a
-                        href={buildWhatsAppInquiryUrl(submittedData)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-500 transition-colors shadow-md shadow-emerald-600/30"
-                      >
-                        <MessageSquare className="w-4 h-4" />
-                        <span>Send to WhatsApp Now</span>
-                      </a>
-
-                      <a
-                        href={buildMailtoInquiryUrl(submittedData)}
-                        className="inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs font-semibold text-slate-200 hover:text-white bg-slate-800 hover:bg-slate-700 transition-colors border border-slate-700"
-                      >
-                        <Mail className="w-4 h-4 text-blue-400" />
-                        <span>Open in Mail App</span>
-                      </a>
-                    </div>
-                  </div>
-
-                  <div className="pt-4 border-t border-slate-800/80">
-                    <button
-                      onClick={() => {
-                        setSubmittedSuccess(false);
-                        setSubmittedData(null);
-                      }}
-                      className="px-6 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:text-white bg-slate-900 border border-slate-800 hover:bg-slate-800 transition-colors"
-                    >
-                      Submit Another Project Inquiry
-                    </button>
-                  </div>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-6" id="darex-contact-form">
-                  <div className="flex items-center justify-between pb-3 border-b border-slate-800/80">
-                    <div>
-                      <h3 className="text-lg font-bold text-white">Project Inquiry Form</h3>
-                      <p className="text-xs text-slate-400 mt-0.5">Please provide project details to receive an exact estimate</p>
-                    </div>
-                    <span className="text-xs font-mono text-blue-400 font-semibold">* Required fields</span>
-                  </div>
-
-                  {/* Error Notification */}
-                  {errorMessage && (
-                    <div className="p-4 rounded-xl bg-rose-950/50 border border-rose-800/60 flex items-start gap-3 text-rose-200 text-sm">
-                      <AlertCircle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
-                      <div className="flex-1">
-                        <div className="font-semibold text-white">Please check your entries</div>
-                        <p className="text-xs text-rose-300 mt-0.5">{errorMessage}</p>
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Two column Name & Email */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                      <label htmlFor="contact-name" className="block text-xs font-semibold text-slate-300 mb-1.5">
-                        Your Full Name *
-                      </label>
-                      <input
-                        type="text"
-                        id="contact-name"
-                        name="name"
-                        required
-                        value={formData.name}
-                        onChange={handleChange}
-                        placeholder="e.g. Adeyemi Adeleke"
-                        className="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm transition-colors"
-                      />
-                    </div>
-
-                    <div>
-                      <label htmlFor="contact-email" className="block text-xs font-semibold text-slate-300 mb-1.5">
-                        Business Email Address *
-                      </label>
-                      <input
-                        type="email"
-                        id="contact-email"
-                        name="email"
-                        required
-                        value={formData.email}
-                        onChange={handleChange}
-                        placeholder="e.g. adeyemi@company.com"
-                        className="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm transition-colors"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Two column Phone & Company */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                      <label htmlFor="contact-phone" className="block text-xs font-semibold text-slate-300 mb-1.5">
-                        Phone / WhatsApp Number
-                      </label>
-                      <input
-                        type="tel"
-                        id="contact-phone"
-                        name="phone"
-                        value={formData.phone}
-                        onChange={handleChange}
-                        placeholder="e.g. 08137941486"
-                        className="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm transition-colors font-mono"
-                      />
-                    </div>
-
-                    <div>
-                      <label htmlFor="contact-company" className="block text-xs font-semibold text-slate-300 mb-1.5">
-                        Company or Brand Name
-                      </label>
-                      <input
-                        type="text"
-                        id="contact-company"
-                        name="company"
-                        value={formData.company}
-                        onChange={handleChange}
-                        placeholder="e.g. Apex Global Logistics"
-                        className="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm transition-colors"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Service & Budget Two Columns */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                      <label htmlFor="contact-project-type" className="block text-xs font-semibold text-slate-300 mb-1.5">
-                        Service Category *
-                      </label>
-                      <select
-                        id="contact-project-type"
-                        name="projectType"
-                        value={formData.projectType}
-                        onChange={handleChange}
-                        className="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-800 text-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm transition-colors cursor-pointer"
-                      >
-                        {availableServices.map((serviceName) => (
-                          <option key={serviceName} value={serviceName}>
-                            {serviceName}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-
-                    <div>
-                      <label htmlFor="contact-budget" className="block text-xs font-semibold text-slate-300 mb-1.5">
-                        Estimated Budget Range
-                      </label>
-                      <select
-                        id="contact-budget"
-                        name="budget"
-                        value={formData.budget}
-                        onChange={handleChange}
-                        className="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-800 text-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm transition-colors cursor-pointer"
-                      >
-                        <option value="Flexible / Discussion">Flexible / Open for discussion</option>
-                        <option value="₦350,000 – ₦800,000 ($250 – $600)">₦350,000 – ₦800,000 ($250 – $600)</option>
-                        <option value="₦800,000 – ₦2,500,000 ($600 – $1,800)">₦800,000 – ₦2,500,000 ($600 – $1,800)</option>
-                        <option value="₦2,500,000 – ₦6,000,000 ($1,800 – $4,500)">₦2,500,000 – ₦6,000,000 ($1,800 – $4,500)</option>
-                        <option value="₦6,000,000+ ($4,500+ Enterprise)">₦6,000,000+ ($4,500+ Enterprise Tier)</option>
-                      </select>
-                    </div>
-                  </div>
-
-                  {/* Message textarea */}
+              <form onSubmit={handleSubmit} className="space-y-6" id="darex-contact-form">
+                <div className="flex items-center justify-between pb-3 border-b border-slate-800/80">
                   <div>
-                    <label htmlFor="contact-message" className="block text-xs font-semibold text-slate-300 mb-1.5">
-                      Project Goals & Requirements *
+                    <h3 className="text-lg font-bold text-white">Project Inquiry Form</h3>
+                    <p className="text-xs text-slate-400 mt-0.5">Please provide project details to receive an exact estimate</p>
+                  </div>
+                  <span className="text-xs font-mono text-blue-400 font-semibold">* Required fields</span>
+                </div>
+
+                {/* Clean Success Notification */}
+                {successMessage && (
+                  <div className="p-4 rounded-xl bg-emerald-950/60 border border-emerald-600/50 flex items-start gap-3 text-emerald-200 text-sm">
+                    <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+                    <div className="flex-1">
+                      <div className="font-semibold text-white">Success</div>
+                      <p className="text-xs text-emerald-300 mt-0.5">{successMessage}</p>
+                    </div>
+                  </div>
+                )}
+
+                {/* Error Notification */}
+                {errorMessage && (
+                  <div className="p-4 rounded-xl bg-rose-950/60 border border-rose-700/60 flex items-start gap-3 text-rose-200 text-sm">
+                    <AlertCircle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
+                    <div className="flex-1">
+                      <div className="font-semibold text-white">Please note</div>
+                      <p className="text-xs text-rose-300 mt-0.5">{errorMessage}</p>
+                    </div>
+                  </div>
+                )}
+
+                {/* Two column Name & Email */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label htmlFor="contact-name" className="block text-xs font-semibold text-slate-300 mb-1.5">
+                      Your Full Name *
                     </label>
-                    <textarea
-                      id="contact-message"
-                      name="message"
-                      rows={4}
+                    <input
+                      type="text"
+                      id="contact-name"
+                      name="name"
                       required
-                      value={formData.message}
+                      value={formData.name}
                       onChange={handleChange}
-                      placeholder="Please outline your objectives, any reference websites, expected features, or target milestones..."
-                      className="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm transition-colors leading-relaxed"
+                      placeholder="e.g. Adeyemi Adeleke"
+                      className="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm transition-colors"
                     />
                   </div>
 
-                  {/* Submit Button & WhatsApp Alternative */}
-                  <div className="space-y-3 pt-2">
-                    <button
-                      type="submit"
-                      disabled={isSubmitting}
-                      id="contact-submit-btn"
-                      className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl text-base font-semibold text-white bg-blue-600 hover:bg-blue-500 active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed transition-all shadow-xl shadow-blue-600/30 hover:shadow-blue-600/50 cursor-pointer"
-                    >
-                      {isSubmitting ? (
-                        <>
-                          <Loader2 className="w-5 h-5 animate-spin" />
-                          <span>Registering Your Project Inquiry...</span>
-                        </>
-                      ) : (
-                        <>
-                          <span>Submit Project Request</span>
-                          <Send className="w-4 h-4" />
-                        </>
-                      )}
-                    </button>
-
-                    <div className="text-center text-xs text-slate-400">
-                      Or connect instantly via WhatsApp:{' '}
-                      <a
-                        href={whatsappDirectUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-emerald-400 hover:underline font-medium inline-flex items-center gap-1"
-                      >
-                        <span>+234 813 794 1486</span>
-                        <ExternalLink className="w-3 h-3" />
-                      </a>
-                    </div>
+                  <div>
+                    <label htmlFor="contact-email" className="block text-xs font-semibold text-slate-300 mb-1.5">
+                      Business Email Address *
+                    </label>
+                    <input
+                      type="email"
+                      id="contact-email"
+                      name="email"
+                      required
+                      value={formData.email}
+                      onChange={handleChange}
+                      placeholder="e.g. adeyemi@company.com"
+                      className="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm transition-colors"
+                    />
                   </div>
-                </form>
-              )}
+                </div>
+
+                {/* Two column Phone & Company */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label htmlFor="contact-phone" className="block text-xs font-semibold text-slate-300 mb-1.5">
+                      Phone / WhatsApp Number *
+                    </label>
+                    <input
+                      type="tel"
+                      id="contact-phone"
+                      name="phone"
+                      required
+                      value={formData.phone}
+                      onChange={handleChange}
+                      placeholder="e.g. 08137941486"
+                      className="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm transition-colors font-mono"
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="contact-company" className="block text-xs font-semibold text-slate-300 mb-1.5">
+                      Company or Brand Name
+                    </label>
+                    <input
+                      type="text"
+                      id="contact-company"
+                      name="company"
+                      value={formData.company}
+                      onChange={handleChange}
+                      placeholder="e.g. Apex Global Logistics"
+                      className="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm transition-colors"
+                    />
+                  </div>
+                </div>
+
+                {/* Service & Budget Two Columns */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label htmlFor="contact-project-type" className="block text-xs font-semibold text-slate-300 mb-1.5">
+                      Service Category *
+                    </label>
+                    <select
+                      id="contact-project-type"
+                      name="projectType"
+                      value={formData.projectType}
+                      onChange={handleChange}
+                      className="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-800 text-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm transition-colors cursor-pointer"
+                    >
+                      {availableServices.map((serviceName) => (
+                        <option key={serviceName} value={serviceName}>
+                          {serviceName}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label htmlFor="contact-budget" className="block text-xs font-semibold text-slate-300 mb-1.5">
+                      Estimated Budget Range
+                    </label>
+                    <select
+                      id="contact-budget"
+                      name="budget"
+                      value={formData.budget}
+                      onChange={handleChange}
+                      className="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-800 text-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm transition-colors cursor-pointer"
+                    >
+                      <option value="Flexible / Discussion">Flexible / Open for discussion</option>
+                      <option value="₦350,000 – ₦800,000 ($250 – $600)">₦350,000 – ₦800,000 ($250 – $600)</option>
+                      <option value="₦800,000 – ₦2,500,000 ($600 – $1,800)">₦800,000 – ₦2,500,000 ($600 – $1,800)</option>
+                      <option value="₦2,500,000 – ₦6,000,000 ($1,800 – $4,500)">₦2,500,000 – ₦6,000,000 ($1,800 – $4,500)</option>
+                      <option value="₦6,000,000+ ($4,500+ Enterprise)">₦6,000,000+ ($4,500+ Enterprise Tier)</option>
+                    </select>
+                  </div>
+                </div>
+
+                {/* Message textarea */}
+                <div>
+                  <label htmlFor="contact-message" className="block text-xs font-semibold text-slate-300 mb-1.5">
+                    Project Goals & Requirements *
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    rows={4}
+                    required
+                    value={formData.message}
+                    onChange={handleChange}
+                    placeholder="Please outline your objectives, any reference websites, expected features, or target milestones..."
+                    className="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm transition-colors leading-relaxed"
+                  />
+                </div>
+
+                {/* Submit Button & WhatsApp Alternative */}
+                <div className="space-y-3 pt-2">
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    id="contact-submit-btn"
+                    className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl text-base font-semibold text-white bg-blue-600 hover:bg-blue-500 active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed transition-all shadow-xl shadow-blue-600/30 hover:shadow-blue-600/50 cursor-pointer"
+                  >
+                    {isSubmitting ? (
+                      <>
+                        <Loader2 className="w-5 h-5 animate-spin" />
+                        <span>Sending Request...</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>Submit Project Request</span>
+                        <Send className="w-4 h-4" />
+                      </>
+                    )}
+                  </button>
+
+                  <div className="text-center text-xs text-slate-400">
+                    Or connect instantly via WhatsApp:{' '}
+                    <a
+                      href={whatsappDirectUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-emerald-400 hover:underline font-medium inline-flex items-center gap-1"
+                    >
+                      <span>+234 813 794 1486</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                  </div>
+                </div>
+              </form>
 
             </div>
           </motion.div>
