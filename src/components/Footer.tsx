@@ -54,7 +54,7 @@ export const Footer: React.FC<FooterProps> = ({ onScrollToSection }) => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub"
-                  className="min-w-[44px] min-h-[44px] rounded-md bg-[#111313] border border-[#292E2C] flex items-center justify-center text-[#A1A8A5] hover:text-[#C8FF35] hover:border-[#C8FF35]/50 transition-colors"
+                  className="min-w-[44px] min-h-[44px] rounded-md bg-[#171A1A] border border-[#292E2C] flex items-center justify-center text-[#A1A8A5] hover:text-[#C8FF35] hover:border-[#C8FF35]/50 transition-colors"
                 >
                   <Github className="w-4 h-4" strokeWidth={1.5} />
                 </a>
@@ -65,7 +65,7 @@ export const Footer: React.FC<FooterProps> = ({ onScrollToSection }) => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="X / Twitter"
-                  className="min-w-[44px] min-h-[44px] rounded-md bg-[#111313] border border-[#292E2C] flex items-center justify-center text-[#A1A8A5] hover:text-[#C8FF35] hover:border-[#C8FF35]/50 transition-colors"
+                  className="min-w-[44px] min-h-[44px] rounded-md bg-[#171A1A] border border-[#292E2C] flex items-center justify-center text-[#A1A8A5] hover:text-[#C8FF35] hover:border-[#C8FF35]/50 transition-colors"
                 >
                   <Twitter className="w-4 h-4" strokeWidth={1.5} />
                 </a>
@@ -75,7 +75,7 @@ export const Footer: React.FC<FooterProps> = ({ onScrollToSection }) => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram (@farukfatiu)"
-                className="min-w-[44px] min-h-[44px] rounded-md bg-[#111313] border border-[#292E2C] flex items-center justify-center text-[#A1A8A5] hover:text-[#C8FF35] hover:border-[#C8FF35]/50 transition-colors"
+                className="min-w-[44px] min-h-[44px] rounded-md bg-[#171A1A] border border-[#292E2C] flex items-center justify-center text-[#A1A8A5] hover:text-[#C8FF35] hover:border-[#C8FF35]/50 transition-colors"
               >
                 <Instagram className="w-4 h-4" strokeWidth={1.5} />
               </a>
@@ -88,7 +88,7 @@ export const Footer: React.FC<FooterProps> = ({ onScrollToSection }) => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp"
-                className="min-w-[44px] min-h-[44px] rounded-md bg-[#111313] border border-[#292E2C] flex items-center justify-center text-[#A1A8A5] hover:text-[#C8FF35] hover:border-[#C8FF35]/50 transition-colors"
+                className="min-w-[44px] min-h-[44px] rounded-md bg-[#171A1A] border border-[#292E2C] flex items-center justify-center text-[#A1A8A5] hover:text-[#C8FF35] hover:border-[#C8FF35]/50 transition-colors"
               >
                 <MessageCircle className="w-4 h-4" strokeWidth={1.5} />
               </a>

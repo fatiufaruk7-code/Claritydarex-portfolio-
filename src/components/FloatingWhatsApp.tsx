@@ -11,10 +11,10 @@ export const FloatingWhatsApp: React.FC = () => {
   return (
     <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 flex flex-col items-end print:hidden">
       {isOpen && (
-        <div className="mb-3 w-[calc(100vw-2rem)] max-w-xs bg-[#111313] border border-[#292E2C] rounded-md p-4 shadow-2xl shadow-black/80">
+        <div className="mb-3 w-[calc(100vw-2rem)] max-w-xs bg-[#171A1A] border border-[#292E2C] rounded-md p-4 shadow-2xl shadow-black/80">
           <div className="flex items-center justify-between pb-3 border-b border-[#292E2C]">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-sm bg-[#171A1A] border border-[#292E2C] flex items-center justify-center font-mono font-bold text-xs text-[#C8FF35]">
+              <div className="w-8 h-8 rounded-sm bg-[#080909] border border-[#292E2C] flex items-center justify-center font-mono font-bold text-xs text-[#C8FF35]">
                 FF
               </div>
               <div>
@@ -26,7 +26,7 @@ export const FloatingWhatsApp: React.FC = () => {
             </div>
             <button
               onClick={() => setIsOpen(false)}
-              className="min-w-[40px] min-h-[40px] -mr-1.5 flex items-center justify-center rounded-md text-[#A1A8A5] hover:text-white hover:bg-[#171A1A] transition-colors cursor-pointer"
+              className="min-w-[40px] min-h-[40px] -mr-1.5 flex items-center justify-center rounded-md text-[#A1A8A5] hover:text-white hover:bg-[#202424] transition-colors cursor-pointer"
               aria-label="Close message"
             >
               <X className="w-4 h-4" strokeWidth={1.6} />
@@ -53,7 +53,7 @@ export const FloatingWhatsApp: React.FC = () => {
       <button
         onClick={() => setIsOpen(!isOpen)}
         aria-label="Direct WhatsApp Chat"
-        className="group min-h-[44px] min-w-[44px] sm:min-w-0 flex items-center justify-center gap-2 px-0 sm:px-3.5 py-2 rounded-md bg-[#111313] hover:bg-[#171A1A] border border-[#292E2C] hover:border-[#C8FF35]/50 shadow-xl shadow-black/70 text-white transition-colors duration-150 cursor-pointer"
+        className="group min-h-[44px] min-w-[44px] sm:min-w-0 flex items-center justify-center gap-2 px-0 sm:px-3.5 py-2 rounded-md bg-[#171A1A] hover:bg-[#202424] border border-[#292E2C] hover:border-[#C8FF35]/50 shadow-xl shadow-black/70 text-white transition-colors duration-150 cursor-pointer"
       >
         <MessageSquare className="w-4 h-4 text-[#C8FF35]" strokeWidth={1.8} />
         <span className="hidden sm:inline text-xs font-medium tracking-wide text-white">

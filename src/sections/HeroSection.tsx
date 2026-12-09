@@ -93,7 +93,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             transition={{ duration: 0.4, delay: 0.06, ease: 'easeOut' }}
             className="lg:col-span-5"
           >
-            <div className="bg-[#111313] border border-[#292E2C] rounded-md p-6 sm:p-7">
+            <div className="bg-[#171A1A] border border-[#292E2C] rounded-md p-6 sm:p-7">
               <div className="flex items-center justify-between pb-4 border-b border-[#292E2C]">
                 <span className="text-xs font-medium text-[#A1A8A5]">
                   Development Focus

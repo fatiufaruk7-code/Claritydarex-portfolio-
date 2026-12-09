@@ -165,9 +165,9 @@ export default defineConfig(() => {
         ],
         manifest: {
           id: '/',
-          name: 'Darex',
-          short_name: 'Darex',
-          description: 'Darex — Building Digital Solutions That Move Businesses Forward.',
+          name: 'Clarity',
+          short_name: 'Clarity',
+          description: 'Fatiu Faruk Olorundare — Web Developer & Computer Science Student.',
           theme_color: '#080909',
           background_color: '#080909',
           display: 'standalone',
@@ -175,7 +175,7 @@ export default defineConfig(() => {
           orientation: 'portrait-primary',
           start_url: '/',
           scope: '/',
-          categories: ['business', 'productivity', 'utilities'],
+          categories: ['portfolio', 'technology', 'developer'],
           icons: [
             {
               src: '/pwa-192x192.png',
@@ -198,24 +198,10 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
-          globPatterns: ['**/*.{js,css,html,ico,png,svg,webp,woff,woff2}'],
+          globPatterns: ['**/*.{js,css,html,ico,png,svg,webp,jpg,woff,woff2}'],
           navigateFallback: '/index.html',
           navigateFallbackDenylist: [/^\/__/, /^\/api/],
           runtimeCaching: [
-            {
-              urlPattern: /^https:\/\/images\.unsplash\.com\/.*/i,
-              handler: 'StaleWhileRevalidate',
-              options: {
-                cacheName: 'portfolio-images-cache',
-                expiration: {
-                  maxEntries: 60,
-                  maxAgeSeconds: 30 * 24 * 60 * 60,
-                },
-                cacheableResponse: {
-                  statuses: [0, 200],
-                },
-              },
-            },
             {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
               handler: 'CacheFirst',
@@ -247,8 +233,7 @@ export default defineConfig(() => {
           ],
         },
         devOptions: {
-          enabled: true,
-          type: 'module',
+          enabled: false,
         },
       }),
     ],

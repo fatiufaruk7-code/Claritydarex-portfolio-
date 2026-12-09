@@ -280,7 +280,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedProjectT
 
           {/* Right Column: Web3Forms Contact Form */}
           <div className="lg:col-span-7">
-            <div className="bg-[#111313] border border-[#292E2C] rounded-md p-5 sm:p-8">
+            <div className="bg-[#171A1A] border border-[#292E2C] rounded-md p-5 sm:p-8">
               <form onSubmit={handleSubmit} className="space-y-5" id="darex-contact-form">
                 <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#292E2C]">
                   <div>

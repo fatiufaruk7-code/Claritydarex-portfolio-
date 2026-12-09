@@ -1,16 +1,16 @@
 {
   "id": "/",
-  "name": "Darex",
-  "short_name": "Darex",
-  "description": "Darex — Building Digital Solutions That Move Businesses Forward.",
-  "theme_color": "#090a0f",
-  "background_color": "#090a0f",
+  "name": "Clarity",
+  "short_name": "Clarity",
+  "description": "Fatiu Faruk Olorundare — Web Developer & Computer Science Student.",
+  "theme_color": "#080909",
+  "background_color": "#080909",
   "display": "standalone",
   "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
   "orientation": "portrait-primary",
   "start_url": "/",
   "scope": "/",
-  "categories": ["business", "productivity", "utilities"],
+  "categories": ["portfolio", "technology", "developer"],
   "icons": [
     {
       "src": "/pwa-192x192.png",

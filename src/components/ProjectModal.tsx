@@ -54,7 +54,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: 12 }}
         transition={{ duration: 0.2, ease: 'easeOut' }}
-        className="relative w-full max-w-3xl bg-[#111313] border-t sm:border border-[#292E2C] rounded-t-xl sm:rounded-lg shadow-2xl shadow-black/80 overflow-hidden sm:my-8 max-h-[92vh] overflow-y-auto"
+        className="relative w-full max-w-3xl bg-[#171A1A] border-t sm:border border-[#292E2C] rounded-t-xl sm:rounded-lg shadow-2xl shadow-black/80 overflow-hidden sm:my-8 max-h-[92vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -67,7 +67,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
 
         <div className="relative h-56 sm:h-80 w-full overflow-hidden bg-[#080909] border-b border-[#292E2C]">
           <ProjectPreviewMedia project={project} />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#111313] via-transparent to-transparent" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#171A1A] via-transparent to-transparent" />
 
           <div className="absolute bottom-3.5 left-5 right-5 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
             <span className="text-[#C8FF35] bg-[#080909]/90 px-2.5 py-1 rounded-xs border border-[#292E2C]">
@@ -100,7 +100,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
           </div>
 
           {project.results && project.results.length > 0 && (
-            <div className="bg-[#171A1A] border border-[#292E2C] rounded-md p-4 sm:p-5">
+            <div className="bg-[#080909] border border-[#292E2C] rounded-md p-4 sm:p-5">
               <h4 className="text-xs font-medium text-[#A1A8A5] mb-3">
                 Key Implementation Notes
               </h4>
