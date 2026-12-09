@@ -74,11 +74,11 @@ export const SkillsSection: React.FC = () => {
   return (
     <section
       id="skills"
-      className="py-20 sm:py-28 bg-[#080909] border-b border-[#292E2C]"
+      className="py-16 sm:py-24 lg:py-28 bg-[#080909] border-b border-[#292E2C]"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.35 }}
@@ -86,22 +86,22 @@ export const SkillsSection: React.FC = () => {
         >
           {/* Left Column Header */}
           <div className="lg:col-span-4 space-y-3 lg:sticky lg:top-24">
-            <div className="text-xs font-mono uppercase tracking-[0.14em] text-[#C8FF35]">
-              02 &middot; Skills
+            <div className="text-xs font-mono text-[#C8FF35]">
+              02. Skills
             </div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#F5F5F5] tracking-[-0.02em]">
+            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-[-0.025em]">
               Technical Capabilities
             </h2>
-            <p className="text-sm text-[#A1A8A5] leading-relaxed">
+            <p className="text-sm sm:text-[15px] text-[#A1A8A5] leading-relaxed">
               The core languages, interface practices, and deployment tools I use to take projects from concept to live production.
             </p>
           </div>
 
-          {/* Right Column: Structured Editorial Rows (Zero Progress Bars) */}
+          {/* Right Column: Structured Editorial Rows */}
           <div className="lg:col-span-8 space-y-10">
             {SKILL_GROUPS.map((group) => (
               <div key={group.category}>
-                <div className="text-xs font-mono uppercase tracking-[0.14em] text-[#A1A8A5] pb-3 border-b border-[#292E2C]">
+                <div className="text-xs font-medium text-[#A1A8A5] pb-3 border-b border-[#292E2C]">
                   {group.category}
                 </div>
 
@@ -109,17 +109,17 @@ export const SkillsSection: React.FC = () => {
                   {group.items.map((skill) => (
                     <div
                       key={skill.name}
-                      className="group py-4 sm:py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 items-baseline transition-colors"
+                      className="group py-4 sm:py-5 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-4 items-baseline"
                     >
                       <div className="sm:col-span-5 flex items-baseline gap-3">
-                        <span className="text-xs font-mono text-[#A1A8A5] group-hover:text-[#C8FF35] transition-colors tabular-nums">
-                          {skill.index}
+                        <span className="text-xs font-mono text-[#A1A8A5] group-hover:text-[#C8FF35] transition-colors tabular-nums shrink-0">
+                          {skill.index}.
                         </span>
-                        <h3 className="text-base font-semibold text-[#F5F5F5] group-hover:text-[#C8FF35] transition-colors">
+                        <h3 className="text-base font-semibold text-white group-hover:text-[#C8FF35] transition-colors">
                           {skill.name}
                         </h3>
                       </div>
-                      <p className="sm:col-span-7 text-sm text-[#A1A8A5] leading-relaxed pl-7 sm:pl-0">
+                      <p className="sm:col-span-7 text-sm text-[#A1A8A5] leading-relaxed">
                         {skill.context}
                       </p>
                     </div>

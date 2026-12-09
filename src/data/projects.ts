@@ -1,4 +1,9 @@
 import type { ProjectItem } from '../types';
+import clarityRestaurantImg from '../assets/images/clarity_restaurant_ui_1796821028294.jpg';
+import apexLogisticsImg from '../assets/images/apex_logistics_showcase_1796821029524.jpg';
+import luxeauraStoreImg from '../assets/images/luxeaura_storefront_showcase_1796821029342.jpg';
+import kaelenVanceImg from '../assets/images/kaelen_vance_architecture_1796821029497.jpg';
+import horizonAcademyImg from '../assets/images/horizon_academy_portal_1796821029945.jpg';
 
 export const PROJECTS_DATA: ProjectItem[] = [
   {
@@ -28,7 +33,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
       'A modern restaurant website featuring structured menu browsing, visual dish showcases, and a streamlined table reservation flow.',
     fullDescription:
       'Clarity Restaurant is a responsive hospitality web project focused on clean menu readability, structured dining sections, and intuitive mobile-friendly table booking and customer inquiry interactions.',
-    image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80',
+    image: clarityRestaurantImg,
     technologies: ['HTML5', 'CSS3', 'JavaScript', 'Responsive Web Design', 'UI Design'],
     client: 'Web Concept',
     year: '2025',
@@ -47,7 +52,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
       'A corporate logistics web concept featuring shipment tracking views, quotation estimators, and structured service directories.',
     fullDescription:
       'Built as a corporate web interface concept showcasing interactive freight quotation calculators, shipment status views, facility directories, and responsive layout structure.',
-    image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80',
+    image: apexLogisticsImg,
     technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Vite'],
     client: 'Web Concept',
     year: '2025',
@@ -66,7 +71,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
       'A digital storefront prototype featuring client-side product filtering, variant selectors, and a structured bag workflow.',
     fullDescription:
       'An apparel and lifestyle digital store concept demonstrating client-side catalog filtering, interactive size and color selectors, slide-over shopping bag state, and clean checkout layout.',
-    image: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=80',
+    image: luxeauraStoreImg,
     technologies: ['React', 'TypeScript', 'Tailwind CSS', 'REST APIs'],
     client: 'Web Concept',
     year: '2024',
@@ -85,7 +90,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
       'An editorial architectural showcase emphasizing structured grids, strong typography, and spatial photography.',
     fullDescription:
       'A minimalist editorial showcase highlighting architectural projects with clean photographic framing, typographic contrast, and responsive gallery layouts.',
-    image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
+    image: kaelenVanceImg,
     technologies: ['React', 'Tailwind CSS', 'Vite', 'Responsive Grids'],
     client: 'Web Concept',
     year: '2024',
@@ -104,7 +109,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
       'An academic portal interface for course directories, schedules, and student admissions inquiries.',
     fullDescription:
       'An accessible educational portal layout designed for students and applicants, featuring structured course catalogues, schedules, and validated admissions inquiry forms.',
-    image: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80',
+    image: horizonAcademyImg,
     technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Form Validation'],
     client: 'Web Concept',
     year: '2024',

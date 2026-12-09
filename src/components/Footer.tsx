@@ -38,7 +38,7 @@ export const Footer: React.FC<FooterProps> = ({ onScrollToSection }) => {
   };
 
   return (
-    <footer className="bg-[#080909] pt-16 pb-12 text-[#A1A8A5] text-sm">
+    <footer className="bg-[#080909] pt-14 sm:pt-16 pb-10 sm:pb-12 text-[#A1A8A5] text-sm">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[#292E2C]">
           {/* Brand Column */}
@@ -54,7 +54,7 @@ export const Footer: React.FC<FooterProps> = ({ onScrollToSection }) => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub"
-                  className="w-9 h-9 rounded-md bg-[#111313] border border-[#292E2C] flex items-center justify-center text-[#A1A8A5] hover:text-[#C8FF35] hover:border-[#C8FF35]/50 transition-colors"
+                  className="min-w-[44px] min-h-[44px] rounded-md bg-[#111313] border border-[#292E2C] flex items-center justify-center text-[#A1A8A5] hover:text-[#C8FF35] hover:border-[#C8FF35]/50 transition-colors"
                 >
                   <Github className="w-4 h-4" strokeWidth={1.5} />
                 </a>
@@ -65,7 +65,7 @@ export const Footer: React.FC<FooterProps> = ({ onScrollToSection }) => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="X / Twitter"
-                  className="w-9 h-9 rounded-md bg-[#111313] border border-[#292E2C] flex items-center justify-center text-[#A1A8A5] hover:text-[#C8FF35] hover:border-[#C8FF35]/50 transition-colors"
+                  className="min-w-[44px] min-h-[44px] rounded-md bg-[#111313] border border-[#292E2C] flex items-center justify-center text-[#A1A8A5] hover:text-[#C8FF35] hover:border-[#C8FF35]/50 transition-colors"
                 >
                   <Twitter className="w-4 h-4" strokeWidth={1.5} />
                 </a>
@@ -75,7 +75,7 @@ export const Footer: React.FC<FooterProps> = ({ onScrollToSection }) => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram (@farukfatiu)"
-                className="w-9 h-9 rounded-md bg-[#111313] border border-[#292E2C] flex items-center justify-center text-[#A1A8A5] hover:text-[#C8FF35] hover:border-[#C8FF35]/50 transition-colors"
+                className="min-w-[44px] min-h-[44px] rounded-md bg-[#111313] border border-[#292E2C] flex items-center justify-center text-[#A1A8A5] hover:text-[#C8FF35] hover:border-[#C8FF35]/50 transition-colors"
               >
                 <Instagram className="w-4 h-4" strokeWidth={1.5} />
               </a>
@@ -88,7 +88,7 @@ export const Footer: React.FC<FooterProps> = ({ onScrollToSection }) => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp"
-                className="w-9 h-9 rounded-md bg-[#111313] border border-[#292E2C] flex items-center justify-center text-[#A1A8A5] hover:text-[#C8FF35] hover:border-[#C8FF35]/50 transition-colors"
+                className="min-w-[44px] min-h-[44px] rounded-md bg-[#111313] border border-[#292E2C] flex items-center justify-center text-[#A1A8A5] hover:text-[#C8FF35] hover:border-[#C8FF35]/50 transition-colors"
               >
                 <MessageCircle className="w-4 h-4" strokeWidth={1.5} />
               </a>
@@ -97,15 +97,15 @@ export const Footer: React.FC<FooterProps> = ({ onScrollToSection }) => {
 
           {/* Navigation Column */}
           <div className="md:col-span-3">
-            <div className="text-xs font-mono uppercase tracking-[0.14em] text-[#F5F5F5] mb-4">
+            <div className="text-xs font-medium text-white mb-4">
               Navigation
             </div>
-            <ul className="space-y-2.5 text-sm">
+            <ul className="space-y-1 text-sm">
               {FOOTER_NAV.map((item) => (
                 <li key={item.id}>
                   <button
                     onClick={() => onScrollToSection(item.id)}
-                    className="hover:text-[#C8FF35] transition-colors cursor-pointer"
+                    className="py-1.5 hover:text-[#C8FF35] transition-colors cursor-pointer"
                   >
                     {item.label}
                   </button>
@@ -116,15 +116,15 @@ export const Footer: React.FC<FooterProps> = ({ onScrollToSection }) => {
 
           {/* Direct Links Column */}
           <div className="md:col-span-4">
-            <div className="text-xs font-mono uppercase tracking-[0.14em] text-[#F5F5F5] mb-4">
+            <div className="text-xs font-medium text-white mb-4">
               Direct Details
             </div>
-            <ul className="space-y-2.5 text-sm">
-              <li className="text-[#F5F5F5]">Lagos, Nigeria</li>
+            <ul className="space-y-2 text-sm">
+              <li className="text-white py-0.5">Lagos, Nigeria</li>
               <li>
                 <a
                   href={`mailto:${settings.contact?.email || COMPANY_INFO.email}`}
-                  className="hover:text-[#C8FF35] transition-colors"
+                  className="inline-block py-0.5 hover:text-[#C8FF35] transition-colors"
                 >
                   {settings.contact?.email || COMPANY_INFO.email}
                 </a>
@@ -132,7 +132,7 @@ export const Footer: React.FC<FooterProps> = ({ onScrollToSection }) => {
               <li>
                 <a
                   href={`tel:${settings.contact?.phone || COMPANY_INFO.phone}`}
-                  className="font-mono hover:text-[#C8FF35] transition-colors"
+                  className="inline-block py-0.5 font-mono hover:text-[#C8FF35] transition-colors"
                 >
                   {settings.contact?.phone || COMPANY_INFO.phoneFormatted}
                 </a>
@@ -142,7 +142,7 @@ export const Footer: React.FC<FooterProps> = ({ onScrollToSection }) => {
                   href={socialLinks.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[#C8FF35] hover:underline text-xs font-medium"
+                  className="inline-flex items-center gap-1 py-0.5 text-[#C8FF35] hover:underline text-xs font-medium"
                 >
                   <span>Instagram: @farukfatiu</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -153,7 +153,7 @@ export const Footer: React.FC<FooterProps> = ({ onScrollToSection }) => {
                   href={COMPANY_INFO.officialWebsite}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-xs font-mono hover:text-[#F5F5F5] transition-colors"
+                  className="inline-flex items-center gap-1 py-0.5 text-xs font-mono hover:text-white transition-colors"
                 >
                   <span>claritydarex.vercel.app</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -174,7 +174,7 @@ export const Footer: React.FC<FooterProps> = ({ onScrollToSection }) => {
 
           <button
             onClick={scrollToTop}
-            className="inline-flex items-center gap-1.5 text-[#F5F5F5] hover:text-[#C8FF35] transition-colors cursor-pointer"
+            className="min-h-[40px] px-2 inline-flex items-center gap-1.5 text-white hover:text-[#C8FF35] transition-colors cursor-pointer"
           >
             <span>Back to Top</span>
             <ArrowUp className="w-3.5 h-3.5" />

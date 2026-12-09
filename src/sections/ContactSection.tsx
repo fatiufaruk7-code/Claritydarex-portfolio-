@@ -145,23 +145,23 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedProjectT
   return (
     <section
       id="contact"
-      className="py-20 sm:py-28 bg-[#080909] border-b border-[#292E2C]"
+      className="py-16 sm:py-24 lg:py-28 bg-[#080909] border-b border-[#292E2C]"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.35 }}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start"
+          className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start"
         >
           {/* Left Column: Direct Contact Channels */}
           <div className="lg:col-span-5 space-y-8">
             <div className="space-y-3">
-              <div className="text-xs font-mono uppercase tracking-[0.14em] text-[#C8FF35]">
-                04 &middot; Contact
+              <div className="text-xs font-mono text-[#C8FF35]">
+                04. Contact
               </div>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#F5F5F5] tracking-[-0.02em]">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-[-0.025em]">
                 Get in touch
               </h2>
               <p className="text-sm sm:text-base text-[#A1A8A5] leading-relaxed">
@@ -171,22 +171,22 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedProjectT
 
             {/* Clean Hairline Contact Directory */}
             <dl className="divide-y divide-[#292E2C] border-t border-b border-[#292E2C]">
-              <div className="py-4 flex items-baseline justify-between gap-4">
-                <dt className="text-xs font-mono uppercase tracking-wider text-[#A1A8A5] shrink-0">
+              <div className="py-3.5 flex items-baseline justify-between gap-4">
+                <dt className="text-xs text-[#A1A8A5] shrink-0">
                   Email
                 </dt>
                 <dd className="text-right min-w-0">
                   <a
                     href={`mailto:${emailAddress}`}
-                    className="text-sm font-medium text-[#F5F5F5] hover:text-[#C8FF35] transition-colors truncate block"
+                    className="text-sm font-medium text-white hover:text-[#C8FF35] transition-colors truncate inline-block py-1"
                   >
                     {emailAddress}
                   </a>
                 </dd>
               </div>
 
-              <div className="py-4 flex items-baseline justify-between gap-4">
-                <dt className="text-xs font-mono uppercase tracking-wider text-[#A1A8A5] shrink-0">
+              <div className="py-3.5 flex items-baseline justify-between gap-4">
+                <dt className="text-xs text-[#A1A8A5] shrink-0">
                   WhatsApp
                 </dt>
                 <dd className="text-right">
@@ -194,7 +194,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedProjectT
                     href={whatsappDirectUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-sm font-mono font-medium text-[#F5F5F5] hover:text-[#C8FF35] transition-colors tabular-nums"
+                    className="inline-flex items-center gap-1 py-1 text-sm font-mono font-medium text-white hover:text-[#C8FF35] transition-colors tabular-nums"
                   >
                     <span>{phoneDisplay}</span>
                     <ArrowUpRight className="w-3.5 h-3.5 text-[#A1A8A5]" />
@@ -202,22 +202,22 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedProjectT
                 </dd>
               </div>
 
-              <div className="py-4 flex items-baseline justify-between gap-4">
-                <dt className="text-xs font-mono uppercase tracking-wider text-[#A1A8A5] shrink-0">
+              <div className="py-3.5 flex items-baseline justify-between gap-4">
+                <dt className="text-xs text-[#A1A8A5] shrink-0">
                   Phone
                 </dt>
                 <dd className="text-right">
                   <a
                     href={`tel:${phoneHref}`}
-                    className="text-sm font-mono font-medium text-[#F5F5F5] hover:text-[#C8FF35] transition-colors tabular-nums"
+                    className="inline-block py-1 text-sm font-mono font-medium text-white hover:text-[#C8FF35] transition-colors tabular-nums"
                   >
                     {phoneDisplay}
                   </a>
                 </dd>
               </div>
 
-              <div className="py-4 flex items-baseline justify-between gap-4">
-                <dt className="text-xs font-mono uppercase tracking-wider text-[#A1A8A5] shrink-0">
+              <div className="py-3.5 flex items-baseline justify-between gap-4">
+                <dt className="text-xs text-[#A1A8A5] shrink-0">
                   Instagram
                 </dt>
                 <dd className="text-right">
@@ -225,7 +225,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedProjectT
                     href={instagramLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-sm font-medium text-[#C8FF35] hover:underline"
+                    className="inline-flex items-center gap-1 py-1 text-sm font-medium text-[#C8FF35] hover:underline"
                   >
                     <span>@farukfatiu</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
@@ -233,23 +233,23 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedProjectT
                 </dd>
               </div>
 
-              <div className="py-4 flex items-baseline justify-between gap-4">
-                <dt className="text-xs font-mono uppercase tracking-wider text-[#A1A8A5] shrink-0">
+              <div className="py-3.5 flex items-baseline justify-between gap-4">
+                <dt className="text-xs text-[#A1A8A5] shrink-0">
                   Location
                 </dt>
-                <dd className="text-sm text-[#F5F5F5] text-right">
+                <dd className="text-sm text-white text-right">
                   {settings.general?.location || 'Lagos, Nigeria'}
                 </dd>
               </div>
             </dl>
 
-            <div className="flex flex-wrap items-center gap-4 text-xs text-[#A1A8A5]">
+            <div className="flex flex-wrap items-center gap-5 text-xs text-[#A1A8A5]">
               {settings.socialMedia?.github?.trim() && (
                 <a
                   href={settings.socialMedia.github.trim()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-[#C8FF35] transition-colors"
+                  className="inline-flex items-center gap-1 py-1.5 hover:text-[#C8FF35] transition-colors"
                 >
                   <span>GitHub</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -260,7 +260,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedProjectT
                   href={settings.socialMedia.twitter.trim()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-[#C8FF35] transition-colors"
+                  className="inline-flex items-center gap-1 py-1.5 hover:text-[#C8FF35] transition-colors"
                 >
                   <span>X / Twitter</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -270,7 +270,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedProjectT
                 href={COMPANY_INFO.officialWebsite}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-mono hover:text-[#C8FF35] transition-colors"
+                className="inline-flex items-center gap-1 py-1.5 font-mono hover:text-[#C8FF35] transition-colors"
               >
                 <span>claritydarex.vercel.app</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
@@ -280,11 +280,11 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedProjectT
 
           {/* Right Column: Web3Forms Contact Form */}
           <div className="lg:col-span-7">
-            <div className="bg-[#111313] border border-[#292E2C] rounded-lg p-6 sm:p-8">
+            <div className="bg-[#111313] border border-[#292E2C] rounded-md p-5 sm:p-8">
               <form onSubmit={handleSubmit} className="space-y-5" id="darex-contact-form">
                 <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#292E2C]">
                   <div>
-                    <h3 className="text-base font-semibold text-[#F5F5F5]">
+                    <h3 className="text-base font-semibold text-white">
                       Send a Project Request
                     </h3>
                     <p className="text-xs text-[#A1A8A5] mt-0.5">
@@ -302,7 +302,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedProjectT
                     <CheckCircle2 className="w-5 h-5 text-[#C8FF35] shrink-0 mt-0.5" />
                     <div>
                       <div className="font-semibold text-[#C8FF35]">Message Sent</div>
-                      <p className="text-xs text-[#F5F5F5] mt-0.5">{successMessage}</p>
+                      <p className="text-xs text-white mt-0.5">{successMessage}</p>
                     </div>
                   </div>
                 )}
@@ -314,7 +314,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedProjectT
                   >
                     <AlertCircle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
                     <div>
-                      <div className="font-semibold text-[#F5F5F5]">Unable to send</div>
+                      <div className="font-semibold text-white">Unable to send</div>
                       <p className="text-xs text-rose-200 mt-0.5">{errorMessage}</p>
                     </div>
                   </div>
@@ -324,7 +324,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedProjectT
                   <div>
                     <label
                       htmlFor="contact-name"
-                      className="block text-xs font-medium text-[#F5F5F5] mb-1.5"
+                      className="block text-xs font-medium text-white mb-1.5"
                     >
                       Your Name *
                     </label>
@@ -336,14 +336,14 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedProjectT
                       value={formData.name}
                       onChange={handleChange}
                       placeholder="e.g. Adeyemi Adeleke"
-                      className="w-full px-3.5 py-2.5 rounded-md bg-[#080909] border border-[#292E2C] text-[#F5F5F5] placeholder-[#A1A8A5]/50 focus:outline-none focus:border-[#C8FF35] text-sm transition-colors"
+                      className="w-full min-h-[46px] px-3.5 py-2.5 rounded-md bg-[#080909] border border-[#292E2C] text-white placeholder-[#A1A8A5]/50 focus:outline-none focus:border-[#C8FF35] text-base sm:text-sm transition-colors"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="contact-email"
-                      className="block text-xs font-medium text-[#F5F5F5] mb-1.5"
+                      className="block text-xs font-medium text-white mb-1.5"
                     >
                       Email Address *
                     </label>
@@ -355,7 +355,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedProjectT
                       value={formData.email}
                       onChange={handleChange}
                       placeholder="e.g. name@example.com"
-                      className="w-full px-3.5 py-2.5 rounded-md bg-[#080909] border border-[#292E2C] text-[#F5F5F5] placeholder-[#A1A8A5]/50 focus:outline-none focus:border-[#C8FF35] text-sm transition-colors"
+                      className="w-full min-h-[46px] px-3.5 py-2.5 rounded-md bg-[#080909] border border-[#292E2C] text-white placeholder-[#A1A8A5]/50 focus:outline-none focus:border-[#C8FF35] text-base sm:text-sm transition-colors"
                     />
                   </div>
                 </div>
@@ -364,7 +364,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedProjectT
                   <div>
                     <label
                       htmlFor="contact-phone"
-                      className="block text-xs font-medium text-[#F5F5F5] mb-1.5"
+                      className="block text-xs font-medium text-white mb-1.5"
                     >
                       Phone / WhatsApp Number *
                     </label>
@@ -376,14 +376,14 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedProjectT
                       value={formData.phone}
                       onChange={handleChange}
                       placeholder="e.g. +234 813 794 1486"
-                      className="w-full px-3.5 py-2.5 rounded-md bg-[#080909] border border-[#292E2C] text-[#F5F5F5] placeholder-[#A1A8A5]/50 focus:outline-none focus:border-[#C8FF35] text-sm font-mono transition-colors"
+                      className="w-full min-h-[46px] px-3.5 py-2.5 rounded-md bg-[#080909] border border-[#292E2C] text-white placeholder-[#A1A8A5]/50 focus:outline-none focus:border-[#C8FF35] text-base sm:text-sm font-mono transition-colors"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="contact-company"
-                      className="block text-xs font-medium text-[#F5F5F5] mb-1.5"
+                      className="block text-xs font-medium text-white mb-1.5"
                     >
                       Company or Brand Name
                     </label>
@@ -394,7 +394,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedProjectT
                       value={formData.company}
                       onChange={handleChange}
                       placeholder="Optional"
-                      className="w-full px-3.5 py-2.5 rounded-md bg-[#080909] border border-[#292E2C] text-[#F5F5F5] placeholder-[#A1A8A5]/50 focus:outline-none focus:border-[#C8FF35] text-sm transition-colors"
+                      className="w-full min-h-[46px] px-3.5 py-2.5 rounded-md bg-[#080909] border border-[#292E2C] text-white placeholder-[#A1A8A5]/50 focus:outline-none focus:border-[#C8FF35] text-base sm:text-sm transition-colors"
                     />
                   </div>
                 </div>
@@ -403,7 +403,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedProjectT
                   <div>
                     <label
                       htmlFor="contact-project-type"
-                      className="block text-xs font-medium text-[#F5F5F5] mb-1.5"
+                      className="block text-xs font-medium text-white mb-1.5"
                     >
                       Service Category *
                     </label>
@@ -412,7 +412,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedProjectT
                       name="projectType"
                       value={formData.projectType}
                       onChange={handleChange}
-                      className="w-full px-3.5 py-2.5 rounded-md bg-[#080909] border border-[#292E2C] text-[#F5F5F5] focus:outline-none focus:border-[#C8FF35] text-sm transition-colors cursor-pointer"
+                      className="w-full min-h-[46px] px-3.5 py-2.5 rounded-md bg-[#080909] border border-[#292E2C] text-white focus:outline-none focus:border-[#C8FF35] text-base sm:text-sm transition-colors cursor-pointer"
                     >
                       {availableServices.map((serviceName) => (
                         <option key={serviceName} value={serviceName}>
@@ -425,7 +425,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedProjectT
                   <div>
                     <label
                       htmlFor="contact-budget"
-                      className="block text-xs font-medium text-[#F5F5F5] mb-1.5"
+                      className="block text-xs font-medium text-white mb-1.5"
                     >
                       Estimated Budget Range
                     </label>
@@ -434,7 +434,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedProjectT
                       name="budget"
                       value={formData.budget}
                       onChange={handleChange}
-                      className="w-full px-3.5 py-2.5 rounded-md bg-[#080909] border border-[#292E2C] text-[#F5F5F5] focus:outline-none focus:border-[#C8FF35] text-sm transition-colors cursor-pointer"
+                      className="w-full min-h-[46px] px-3.5 py-2.5 rounded-md bg-[#080909] border border-[#292E2C] text-white focus:outline-none focus:border-[#C8FF35] text-base sm:text-sm transition-colors cursor-pointer"
                     >
                       <option value="Flexible / Discussion">Flexible / Open for discussion</option>
                       <option value="₦350,000 – ₦800,000 ($250 – $600)">₦350,000 – ₦800,000 ($250 – $600)</option>
@@ -448,7 +448,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedProjectT
                 <div>
                   <label
                     htmlFor="contact-message"
-                    className="block text-xs font-medium text-[#F5F5F5] mb-1.5"
+                    className="block text-xs font-medium text-white mb-1.5"
                   >
                     Project Goals &amp; Requirements *
                   </label>
@@ -460,7 +460,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedProjectT
                     value={formData.message}
                     onChange={handleChange}
                     placeholder="Briefly describe what you are looking to build, timeline, or any references..."
-                    className="w-full px-3.5 py-2.5 rounded-md bg-[#080909] border border-[#292E2C] text-[#F5F5F5] placeholder-[#A1A8A5]/50 focus:outline-none focus:border-[#C8FF35] text-sm transition-colors leading-relaxed"
+                    className="w-full px-3.5 py-3 rounded-md bg-[#080909] border border-[#292E2C] text-white placeholder-[#A1A8A5]/50 focus:outline-none focus:border-[#C8FF35] text-base sm:text-sm transition-colors leading-relaxed"
                   />
                 </div>
 
@@ -469,7 +469,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedProjectT
                     type="submit"
                     disabled={isSubmitting}
                     id="contact-submit-btn"
-                    className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md text-sm font-semibold text-[#080909] bg-[#C8FF35] hover:bg-[#d6ff66] active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8FF35] focus-visible:ring-offset-2 focus-visible:ring-offset-[#111313]"
+                    className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md text-sm font-semibold text-[#080909] bg-[#C8FF35] hover:bg-[#d6ff66] active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8FF35] focus-visible:ring-offset-2 focus-visible:ring-offset-[#111313]"
                   >
                     {isSubmitting ? (
                       <>
@@ -484,13 +484,13 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedProjectT
                     )}
                   </button>
 
-                  <div className="text-center text-xs text-[#A1A8A5]">
+                  <div className="text-center text-xs text-[#A1A8A5] pt-1">
                     Or connect instantly via WhatsApp:{' '}
                     <a
                       href={whatsappDirectUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[#C8FF35] hover:underline font-medium inline-flex items-center gap-1"
+                      className="text-[#C8FF35] hover:underline font-medium inline-flex items-center gap-1 py-1"
                     >
                       <span>+234 813 794 1486</span>
                       <ArrowUpRight className="w-3 h-3" />
