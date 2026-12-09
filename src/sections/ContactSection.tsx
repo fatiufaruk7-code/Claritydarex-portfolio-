@@ -1,21 +1,11 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import {
-  Mail,
-  Phone,
-  MapPin,
   Send,
   CheckCircle2,
   AlertCircle,
   Loader2,
-  Github,
-  Twitter,
-  Instagram,
-  MessageCircle,
-  Globe,
-  Clock,
-  MessageSquare,
-  ExternalLink,
+  ArrowUpRight,
 } from 'lucide-react';
 import { COMPANY_INFO } from '../data/company';
 import { SERVICES_DATA } from '../data/services';
@@ -23,7 +13,6 @@ import {
   submitContactInquiry,
   buildWhatsAppInquiryUrl,
 } from '../services/contactService';
-import { ClassicIcon } from '../components/ClassicIcon';
 import { useSiteSettings } from '../context/SiteSettingsContext';
 
 interface ContactSectionProps {
@@ -52,10 +41,14 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedProjectT
     'Other Custom Inquiry',
   ];
 
-  // Update selectedProjectType if parent changes it
   React.useEffect(() => {
     if (selectedProjectType) {
-      setFormData((prev) => ({ ...prev, projectType: selectedProjectType }));
+      setFormData((prev) => ({
+        ...prev,
+        projectType: availableServices.includes(selectedProjectType)
+          ? selectedProjectType
+          : 'Other Custom Inquiry',
+      }));
     }
   }, [selectedProjectType]);
 
@@ -75,7 +68,6 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedProjectT
     setSuccessMessage(null);
     setErrorMessage(null);
 
-    // 1. Validate all required fields
     const trimmedName = formData.name.trim();
     if (!trimmedName || trimmedName.length < 2) {
       setErrorMessage('Please provide your name (at least 2 characters).');
@@ -101,11 +93,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedProjectT
       return;
     }
 
-    // 2. Disable button temporarily & 3. Show loading state
     setIsSubmitting(true);
 
     try {
-      // 4. Send the form
       const response = await submitContactInquiry({
         name: trimmedName,
         email: trimmedEmail,
@@ -118,326 +108,225 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedProjectT
       });
 
       if (response.success) {
-        // 5. Show clean success message
         setSuccessMessage("Project request sent successfully! I'll get back to you shortly.");
-        // 6. Clear the form after successful submission
         setFormData({
           name: '',
           email: '',
           phone: '',
           company: '',
-          projectType: selectedProjectType || 'Website Development',
+          projectType: 'Website Development',
           budget: 'Flexible / Discussion',
           timeline: 'Standard (3-4 weeks)',
           message: '',
         });
       } else {
-        // 7. Show failure message
         setErrorMessage('Something went wrong. Please try again or contact me directly on WhatsApp.');
       }
     } catch (err: unknown) {
-      // 7. Show useful error message and allow retry
       const msg =
         err instanceof Error && err.message
           ? err.message
           : 'Something went wrong. Please try again or contact me directly on WhatsApp.';
       setErrorMessage(msg);
     } finally {
-      // 8. Re-enable button after request finishes
       setIsSubmitting(false);
     }
   };
 
+  const emailAddress = settings.contact?.email || COMPANY_INFO.email;
+  const phoneDisplay = settings.contact?.phone || COMPANY_INFO.phoneFormatted;
+  const phoneHref = settings.contact?.phone || COMPANY_INFO.phone;
   const instagramLink =
     settings.socialMedia?.instagram?.trim() ||
+    COMPANY_INFO.socialLinks.instagram ||
     'https://www.instagram.com/farukfatiu?stkn=OW03andjamthMDd5';
-
   const whatsappDirectUrl = buildWhatsAppInquiryUrl();
 
   return (
-    <section id="contact" className="py-24 bg-[#111313] border-t border-[#292E2C] relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Section Header */}
+    <section
+      id="contact"
+      className="py-20 sm:py-28 bg-[#080909] border-b border-[#292E2C]"
+    >
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.35 }}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14"
+          className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start"
         >
-          <div className="max-w-2xl">
-            <div className="text-xs font-mono uppercase tracking-wider text-[#C8FF35] font-semibold mb-3">
-              Project Initiation &amp; Consultation
-            </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight text-balance">
-              Start Your Next Digital Initiative with Darex.
-            </h2>
-            <p className="mt-4 text-[#A1A8A5] text-base sm:text-lg leading-relaxed">
-              Tell us about your organization and project vision. Our team responds promptly with technical feasibility, architecture recommendations, and exact cost projections.
-            </p>
-          </div>
-
-          <div className="flex items-center gap-3 shrink-0">
-            <a
-              href={whatsappDirectUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-semibold bg-[#171A1A] hover:bg-[#202424] text-white border border-[#292E2C] hover:border-[#C8FF35]/60 transition-colors whitespace-nowrap"
-            >
-              <MessageSquare className="w-4 h-4 text-[#C8FF35]" />
-              <span>Chat via WhatsApp</span>
-            </a>
-          </div>
-        </motion.div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
-          
-          {/* Left Column: Direct Contact Information */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-60px' }}
-            transition={{ duration: 0.35, delay: 0.05 }}
-            className="lg:col-span-5 space-y-6"
-          >
+          {/* Left Column: Direct Contact Channels */}
+          <div className="lg:col-span-5 space-y-8">
             <div className="space-y-3">
-              <h3 className="text-xl font-bold text-white tracking-tight">
-                Direct Communication Channels
-              </h3>
-              <p className="text-sm text-[#A1A8A5] leading-relaxed">
-                Whether you need a custom web application, enterprise corporate redesign, or high-conversion commerce infrastructure, we are available for immediate consultation.
+              <div className="text-xs font-mono uppercase tracking-[0.14em] text-[#C8FF35]">
+                04 &middot; Contact
+              </div>
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#F5F5F5] tracking-[-0.02em]">
+                Get in touch
+              </h2>
+              <p className="text-sm sm:text-base text-[#A1A8A5] leading-relaxed">
+                Have a website idea, a freelance project, or an opportunity to collaborate? Send a message below or reach out directly through any of these channels.
               </p>
             </div>
 
-            {/* Information Cards */}
-            <div className="space-y-3.5">
-              {/* Email Card */}
-              <div className="group p-5 rounded-xl bg-[#171A1A] border border-[#292E2C] hover:border-[#C8FF35]/50 transition-colors">
-                <div className="flex items-start gap-4">
-                  <ClassicIcon icon={Mail} size="md" variant="sapphire" strokeWidth={1.5} />
-                  <div className="flex-1 min-w-0">
-                    <div className="text-[11px] font-mono uppercase tracking-wider text-[#A1A8A5] font-semibold">
-                      Executive Inbox
-                    </div>
-                    <a
-                      href={`mailto:${settings.contact?.email || COMPANY_INFO.email}`}
-                      className="text-sm sm:text-base font-semibold text-white group-hover:text-[#C8FF35] transition-colors mt-0.5 block truncate"
-                    >
-                      {settings.contact?.email || COMPANY_INFO.email}
-                    </a>
-                    <div className="text-xs text-[#A1A8A5] mt-1">
-                      Monitored 7 days a week
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Phone / WhatsApp Card */}
-              <div className="group p-5 rounded-xl bg-[#171A1A] border border-[#292E2C] hover:border-[#C8FF35]/50 transition-colors">
-                <div className="flex items-start gap-4">
-                  <ClassicIcon icon={Phone} size="md" variant="platinum" strokeWidth={1.5} />
-                  <div className="flex-1 min-w-0">
-                    <div className="text-[11px] font-mono uppercase tracking-wider text-[#A1A8A5] font-semibold">
-                      Direct Telephone &amp; WhatsApp
-                    </div>
-                    <a
-                      href={`tel:${settings.contact?.phone || COMPANY_INFO.phone}`}
-                      className="text-sm sm:text-base font-semibold text-white group-hover:text-[#C8FF35] transition-colors font-mono mt-0.5 block tabular-nums"
-                    >
-                      {settings.contact?.phone || COMPANY_INFO.phoneFormatted}
-                    </a>
-                    <div className="mt-2 flex items-center gap-3">
-                      <a
-                        href={whatsappDirectUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-xs text-[#C8FF35] hover:underline font-medium transition-colors"
-                      >
-                        <span>WhatsApp Quick Chat</span>
-                        <ExternalLink className="w-3 h-3" strokeWidth={1.6} />
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Location Card */}
-              <div className="group p-5 rounded-xl bg-[#171A1A] border border-[#292E2C] hover:border-[#C8FF35]/50 transition-colors">
-                <div className="flex items-start gap-4">
-                  <ClassicIcon icon={MapPin} size="md" variant="emerald" strokeWidth={1.5} />
-                  <div>
-                    <div className="text-[11px] font-mono uppercase tracking-wider text-[#A1A8A5] font-semibold">
-                      Location &amp; Availability
-                    </div>
-                    <div className="text-sm sm:text-base font-semibold text-white mt-0.5">
-                      {settings.general?.location || COMPANY_INFO.location}
-                    </div>
-                    <div className="text-xs text-[#A1A8A5] mt-1">
-                      {settings.general?.businessHours ? (
-                        <span className="flex items-center gap-1 text-[#A1A8A5] mt-0.5">
-                          <Clock className="w-3 h-3 text-[#C8FF35]" />
-                          <span>{settings.general.businessHours}</span>
-                        </span>
-                      ) : (
-                        'Based in Lagos, Nigeria. Available for local and remote projects worldwide.'
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Official Darex Website Card */}
-              <div className="group p-5 rounded-xl bg-[#171A1A] border border-[#292E2C] hover:border-[#C8FF35]/50 transition-colors">
-                <div className="flex items-start gap-4">
-                  <ClassicIcon icon={Globe} size="md" variant="sapphire" strokeWidth={1.5} />
-                  <div className="flex-1 min-w-0">
-                    <div className="text-[11px] font-mono uppercase tracking-wider text-[#A1A8A5] font-semibold">
-                      Official Web Platform
-                    </div>
-                    <a
-                      href={COMPANY_INFO.officialWebsite}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-sm sm:text-base font-semibold text-white group-hover:text-[#C8FF35] transition-colors mt-0.5"
-                    >
-                      <span>Visit Darex</span>
-                      <ExternalLink className="w-3.5 h-3.5 opacity-80" strokeWidth={1.6} />
-                    </a>
-                    <div className="text-xs text-[#A1A8A5] mt-1">
-                      claritydarex.vercel.app &mdash; Live corporate deployment and portfolio
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Direct Response Guarantee */}
-            <div className="p-4 rounded-xl bg-[#202424] border border-[#292E2C] text-xs text-[#A1A8A5] space-y-1.5">
-              <div className="font-semibold text-white">
-                Direct Response Standard
-              </div>
-              <p className="leading-relaxed">
-                Inquiries are reviewed directly by lead developer Faruk Fatiu. You will receive an actionable response and project consultation within 24 business hours.
-              </p>
-            </div>
-
-            {/* Social Media Links */}
-            <div className="pt-1">
-              <div className="text-xs font-mono uppercase tracking-wider text-[#A1A8A5] font-semibold mb-3">
-                Corporate Social Presence
-              </div>
-              <div className="flex items-center gap-2.5">
-                {settings.socialMedia?.github?.trim() && (
+            {/* Clean Hairline Contact Directory */}
+            <dl className="divide-y divide-[#292E2C] border-t border-b border-[#292E2C]">
+              <div className="py-4 flex items-baseline justify-between gap-4">
+                <dt className="text-xs font-mono uppercase tracking-wider text-[#A1A8A5] shrink-0">
+                  Email
+                </dt>
+                <dd className="text-right min-w-0">
                   <a
-                    href={settings.socialMedia.github.trim()}
+                    href={`mailto:${emailAddress}`}
+                    className="text-sm font-medium text-[#F5F5F5] hover:text-[#C8FF35] transition-colors truncate block"
+                  >
+                    {emailAddress}
+                  </a>
+                </dd>
+              </div>
+
+              <div className="py-4 flex items-baseline justify-between gap-4">
+                <dt className="text-xs font-mono uppercase tracking-wider text-[#A1A8A5] shrink-0">
+                  WhatsApp
+                </dt>
+                <dd className="text-right">
+                  <a
+                    href={whatsappDirectUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="Darex on GitHub"
-                    className="w-10 h-10 rounded-lg bg-[#171A1A] border border-[#292E2C] flex items-center justify-center text-[#A1A8A5] hover:text-[#C8FF35] hover:border-[#C8FF35]/50 hover:bg-[#202424] transition-colors duration-150"
+                    className="inline-flex items-center gap-1 text-sm font-mono font-medium text-[#F5F5F5] hover:text-[#C8FF35] transition-colors tabular-nums"
                   >
-                    <Github className="w-4 h-4" strokeWidth={1.5} />
+                    <span>{phoneDisplay}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-[#A1A8A5]" />
                   </a>
-                )}
-                {settings.socialMedia?.twitter?.trim() && (
+                </dd>
+              </div>
+
+              <div className="py-4 flex items-baseline justify-between gap-4">
+                <dt className="text-xs font-mono uppercase tracking-wider text-[#A1A8A5] shrink-0">
+                  Phone
+                </dt>
+                <dd className="text-right">
                   <a
-                    href={settings.socialMedia.twitter.trim()}
+                    href={`tel:${phoneHref}`}
+                    className="text-sm font-mono font-medium text-[#F5F5F5] hover:text-[#C8FF35] transition-colors tabular-nums"
+                  >
+                    {phoneDisplay}
+                  </a>
+                </dd>
+              </div>
+
+              <div className="py-4 flex items-baseline justify-between gap-4">
+                <dt className="text-xs font-mono uppercase tracking-wider text-[#A1A8A5] shrink-0">
+                  Instagram
+                </dt>
+                <dd className="text-right">
+                  <a
+                    href={instagramLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="Darex on X/Twitter"
-                    className="w-10 h-10 rounded-lg bg-[#171A1A] border border-[#292E2C] flex items-center justify-center text-[#A1A8A5] hover:text-[#C8FF35] hover:border-[#C8FF35]/50 hover:bg-[#202424] transition-colors duration-150"
+                    className="inline-flex items-center gap-1 text-sm font-medium text-[#C8FF35] hover:underline"
                   >
-                    <Twitter className="w-4 h-4" strokeWidth={1.5} />
+                    <span>@farukfatiu</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
                   </a>
-                )}
-                <a
-                  href={instagramLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Faruk Fatiu on Instagram"
-                  title="Instagram Profile"
-                  className="w-10 h-10 rounded-lg bg-[#171A1A] border border-[#292E2C] flex items-center justify-center text-[#A1A8A5] hover:text-[#C8FF35] hover:border-[#C8FF35]/50 hover:bg-[#202424] transition-colors duration-150"
-                >
-                  <Instagram className="w-4 h-4" strokeWidth={1.5} />
-                </a>
-                <a
-                  href={whatsappDirectUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Darex on WhatsApp"
-                  className="w-10 h-10 rounded-lg bg-[#171A1A] border border-[#292E2C] flex items-center justify-center text-[#A1A8A5] hover:text-[#C8FF35] hover:border-[#C8FF35]/50 hover:bg-[#202424] transition-colors duration-150"
-                >
-                  <MessageCircle className="w-4 h-4" strokeWidth={1.5} />
-                </a>
+                </dd>
               </div>
-              <div className="mt-3">
-                <a
-                  href={COMPANY_INFO.officialWebsite}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs text-[#C8FF35] hover:underline font-medium transition-colors"
-                >
-                  <Globe className="w-3.5 h-3.5" strokeWidth={1.6} />
-                  <span>Darex Website</span>
-                  <span className="text-[#A1A8A5] text-[11px]">&mdash; claritydarex.vercel.app</span>
-                  <ExternalLink className="w-3 h-3 opacity-80" strokeWidth={1.6} />
-                </a>
-              </div>
-            </div>
-          </motion.div>
 
-          {/* Right Column: Contact Form */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-60px' }}
-            transition={{ duration: 0.35, delay: 0.1 }}
-            className="lg:col-span-7"
-          >
-            <div className="bg-[#171A1A] border border-[#292E2C] rounded-2xl p-6 sm:p-8 md:p-10 relative">
-              
-              <form onSubmit={handleSubmit} className="space-y-6" id="darex-contact-form">
+              <div className="py-4 flex items-baseline justify-between gap-4">
+                <dt className="text-xs font-mono uppercase tracking-wider text-[#A1A8A5] shrink-0">
+                  Location
+                </dt>
+                <dd className="text-sm text-[#F5F5F5] text-right">
+                  {settings.general?.location || 'Lagos, Nigeria'}
+                </dd>
+              </div>
+            </dl>
+
+            <div className="flex flex-wrap items-center gap-4 text-xs text-[#A1A8A5]">
+              {settings.socialMedia?.github?.trim() && (
+                <a
+                  href={settings.socialMedia.github.trim()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 hover:text-[#C8FF35] transition-colors"
+                >
+                  <span>GitHub</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+              )}
+              {settings.socialMedia?.twitter?.trim() && (
+                <a
+                  href={settings.socialMedia.twitter.trim()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 hover:text-[#C8FF35] transition-colors"
+                >
+                  <span>X / Twitter</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+              )}
+              <a
+                href={COMPANY_INFO.officialWebsite}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-mono hover:text-[#C8FF35] transition-colors"
+              >
+                <span>claritydarex.vercel.app</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </div>
+
+          {/* Right Column: Web3Forms Contact Form */}
+          <div className="lg:col-span-7">
+            <div className="bg-[#111313] border border-[#292E2C] rounded-lg p-6 sm:p-8">
+              <form onSubmit={handleSubmit} className="space-y-5" id="darex-contact-form">
                 <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#292E2C]">
                   <div>
-                    <h3 className="text-lg font-bold text-white">Project Inquiry Form</h3>
-                    <p className="text-xs text-[#A1A8A5] mt-0.5">Please provide project details to receive an exact estimate</p>
+                    <h3 className="text-base font-semibold text-[#F5F5F5]">
+                      Send a Project Request
+                    </h3>
+                    <p className="text-xs text-[#A1A8A5] mt-0.5">
+                      Submissions go directly to my inbox.
+                    </p>
                   </div>
-                  <span className="text-xs font-mono text-[#C8FF35] font-semibold">* Required fields</span>
+                  <span className="text-xs font-mono text-[#C8FF35]">* Required</span>
                 </div>
 
-                {/* Clean Success Notification */}
                 {successMessage && (
                   <div
                     role="status"
-                    className="p-4 rounded-xl bg-[#202424] border border-[#C8FF35]/60 flex items-start gap-3 text-white text-sm"
+                    className="p-4 rounded-md bg-[#171A1A] border border-[#C8FF35]/60 flex items-start gap-3 text-sm"
                   >
                     <CheckCircle2 className="w-5 h-5 text-[#C8FF35] shrink-0 mt-0.5" />
-                    <div className="flex-1">
-                      <div className="font-semibold text-[#C8FF35]">Success</div>
-                      <p className="text-xs text-white mt-0.5">{successMessage}</p>
+                    <div>
+                      <div className="font-semibold text-[#C8FF35]">Message Sent</div>
+                      <p className="text-xs text-[#F5F5F5] mt-0.5">{successMessage}</p>
                     </div>
                   </div>
                 )}
 
-                {/* Error Notification */}
                 {errorMessage && (
                   <div
                     role="alert"
-                    className="p-4 rounded-xl bg-rose-950/50 border border-rose-500/60 flex items-start gap-3 text-rose-100 text-sm"
+                    className="p-4 rounded-md bg-rose-950/40 border border-rose-500/60 flex items-start gap-3 text-sm"
                   >
                     <AlertCircle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
-                    <div className="flex-1">
-                      <div className="font-semibold text-white">Please note</div>
+                    <div>
+                      <div className="font-semibold text-[#F5F5F5]">Unable to send</div>
                       <p className="text-xs text-rose-200 mt-0.5">{errorMessage}</p>
                     </div>
                   </div>
                 )}
 
-                {/* Two column Name & Email */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="contact-name" className="block text-xs font-semibold text-white mb-2">
-                      Your Full Name *
+                    <label
+                      htmlFor="contact-name"
+                      className="block text-xs font-medium text-[#F5F5F5] mb-1.5"
+                    >
+                      Your Name *
                     </label>
                     <input
                       type="text"
@@ -447,13 +336,16 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedProjectT
                       value={formData.name}
                       onChange={handleChange}
                       placeholder="e.g. Adeyemi Adeleke"
-                      className="w-full px-4 py-3 rounded-lg bg-[#111313] border border-[#292E2C] text-white placeholder-[#A1A8A5]/60 focus:outline-none focus:border-[#C8FF35] focus:ring-1 focus:ring-[#C8FF35] text-sm transition-colors"
+                      className="w-full px-3.5 py-2.5 rounded-md bg-[#080909] border border-[#292E2C] text-[#F5F5F5] placeholder-[#A1A8A5]/50 focus:outline-none focus:border-[#C8FF35] text-sm transition-colors"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="contact-email" className="block text-xs font-semibold text-white mb-2">
-                      Business Email Address *
+                    <label
+                      htmlFor="contact-email"
+                      className="block text-xs font-medium text-[#F5F5F5] mb-1.5"
+                    >
+                      Email Address *
                     </label>
                     <input
                       type="email"
@@ -462,16 +354,18 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedProjectT
                       required
                       value={formData.email}
                       onChange={handleChange}
-                      placeholder="e.g. adeyemi@company.com"
-                      className="w-full px-4 py-3 rounded-lg bg-[#111313] border border-[#292E2C] text-white placeholder-[#A1A8A5]/60 focus:outline-none focus:border-[#C8FF35] focus:ring-1 focus:ring-[#C8FF35] text-sm transition-colors"
+                      placeholder="e.g. name@example.com"
+                      className="w-full px-3.5 py-2.5 rounded-md bg-[#080909] border border-[#292E2C] text-[#F5F5F5] placeholder-[#A1A8A5]/50 focus:outline-none focus:border-[#C8FF35] text-sm transition-colors"
                     />
                   </div>
                 </div>
 
-                {/* Two column Phone & Company */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="contact-phone" className="block text-xs font-semibold text-white mb-2">
+                    <label
+                      htmlFor="contact-phone"
+                      className="block text-xs font-medium text-[#F5F5F5] mb-1.5"
+                    >
                       Phone / WhatsApp Number *
                     </label>
                     <input
@@ -481,13 +375,16 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedProjectT
                       required
                       value={formData.phone}
                       onChange={handleChange}
-                      placeholder="e.g. 08137941486"
-                      className="w-full px-4 py-3 rounded-lg bg-[#111313] border border-[#292E2C] text-white placeholder-[#A1A8A5]/60 focus:outline-none focus:border-[#C8FF35] focus:ring-1 focus:ring-[#C8FF35] text-sm transition-colors font-mono"
+                      placeholder="e.g. +234 813 794 1486"
+                      className="w-full px-3.5 py-2.5 rounded-md bg-[#080909] border border-[#292E2C] text-[#F5F5F5] placeholder-[#A1A8A5]/50 focus:outline-none focus:border-[#C8FF35] text-sm font-mono transition-colors"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="contact-company" className="block text-xs font-semibold text-white mb-2">
+                    <label
+                      htmlFor="contact-company"
+                      className="block text-xs font-medium text-[#F5F5F5] mb-1.5"
+                    >
                       Company or Brand Name
                     </label>
                     <input
@@ -496,16 +393,18 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedProjectT
                       name="company"
                       value={formData.company}
                       onChange={handleChange}
-                      placeholder="e.g. Apex Global Logistics"
-                      className="w-full px-4 py-3 rounded-lg bg-[#111313] border border-[#292E2C] text-white placeholder-[#A1A8A5]/60 focus:outline-none focus:border-[#C8FF35] focus:ring-1 focus:ring-[#C8FF35] text-sm transition-colors"
+                      placeholder="Optional"
+                      className="w-full px-3.5 py-2.5 rounded-md bg-[#080909] border border-[#292E2C] text-[#F5F5F5] placeholder-[#A1A8A5]/50 focus:outline-none focus:border-[#C8FF35] text-sm transition-colors"
                     />
                   </div>
                 </div>
 
-                {/* Service & Budget Two Columns */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="contact-project-type" className="block text-xs font-semibold text-white mb-2">
+                    <label
+                      htmlFor="contact-project-type"
+                      className="block text-xs font-medium text-[#F5F5F5] mb-1.5"
+                    >
                       Service Category *
                     </label>
                     <select
@@ -513,7 +412,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedProjectT
                       name="projectType"
                       value={formData.projectType}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 rounded-lg bg-[#111313] border border-[#292E2C] text-white focus:outline-none focus:border-[#C8FF35] focus:ring-1 focus:ring-[#C8FF35] text-sm transition-colors cursor-pointer"
+                      className="w-full px-3.5 py-2.5 rounded-md bg-[#080909] border border-[#292E2C] text-[#F5F5F5] focus:outline-none focus:border-[#C8FF35] text-sm transition-colors cursor-pointer"
                     >
                       {availableServices.map((serviceName) => (
                         <option key={serviceName} value={serviceName}>
@@ -524,7 +423,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedProjectT
                   </div>
 
                   <div>
-                    <label htmlFor="contact-budget" className="block text-xs font-semibold text-white mb-2">
+                    <label
+                      htmlFor="contact-budget"
+                      className="block text-xs font-medium text-[#F5F5F5] mb-1.5"
+                    >
                       Estimated Budget Range
                     </label>
                     <select
@@ -532,7 +434,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedProjectT
                       name="budget"
                       value={formData.budget}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 rounded-lg bg-[#111313] border border-[#292E2C] text-white focus:outline-none focus:border-[#C8FF35] focus:ring-1 focus:ring-[#C8FF35] text-sm transition-colors cursor-pointer"
+                      className="w-full px-3.5 py-2.5 rounded-md bg-[#080909] border border-[#292E2C] text-[#F5F5F5] focus:outline-none focus:border-[#C8FF35] text-sm transition-colors cursor-pointer"
                     >
                       <option value="Flexible / Discussion">Flexible / Open for discussion</option>
                       <option value="₦350,000 – ₦800,000 ($250 – $600)">₦350,000 – ₦800,000 ($250 – $600)</option>
@@ -543,9 +445,11 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedProjectT
                   </div>
                 </div>
 
-                {/* Message textarea */}
                 <div>
-                  <label htmlFor="contact-message" className="block text-xs font-semibold text-white mb-2">
+                  <label
+                    htmlFor="contact-message"
+                    className="block text-xs font-medium text-[#F5F5F5] mb-1.5"
+                  >
                     Project Goals &amp; Requirements *
                   </label>
                   <textarea
@@ -555,22 +459,21 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedProjectT
                     required
                     value={formData.message}
                     onChange={handleChange}
-                    placeholder="Please outline your objectives, any reference websites, expected features, or target milestones..."
-                    className="w-full px-4 py-3 rounded-lg bg-[#111313] border border-[#292E2C] text-white placeholder-[#A1A8A5]/60 focus:outline-none focus:border-[#C8FF35] focus:ring-1 focus:ring-[#C8FF35] text-sm transition-colors leading-relaxed"
+                    placeholder="Briefly describe what you are looking to build, timeline, or any references..."
+                    className="w-full px-3.5 py-2.5 rounded-md bg-[#080909] border border-[#292E2C] text-[#F5F5F5] placeholder-[#A1A8A5]/50 focus:outline-none focus:border-[#C8FF35] text-sm transition-colors leading-relaxed"
                   />
                 </div>
 
-                {/* Submit Button & WhatsApp Alternative */}
-                <div className="space-y-3 pt-2">
+                <div className="space-y-3 pt-1">
                   <button
                     type="submit"
                     disabled={isSubmitting}
                     id="contact-submit-btn"
-                    className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-lg text-base font-semibold text-[#080909] bg-[#C8FF35] hover:bg-[#d6ff66] active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8FF35] focus-visible:ring-offset-2 focus-visible:ring-offset-[#171A1A]"
+                    className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md text-sm font-semibold text-[#080909] bg-[#C8FF35] hover:bg-[#d6ff66] active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8FF35] focus-visible:ring-offset-2 focus-visible:ring-offset-[#111313]"
                   >
                     {isSubmitting ? (
                       <>
-                        <Loader2 className="w-5 h-5 animate-spin" />
+                        <Loader2 className="w-4 h-4 animate-spin" />
                         <span>Sending Request...</span>
                       </>
                     ) : (
@@ -590,17 +493,14 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedProjectT
                       className="text-[#C8FF35] hover:underline font-medium inline-flex items-center gap-1"
                     >
                       <span>+234 813 794 1486</span>
-                      <ExternalLink className="w-3 h-3" />
+                      <ArrowUpRight className="w-3 h-3" />
                     </a>
                   </div>
                 </div>
               </form>
-
             </div>
-          </motion.div>
-
-        </div>
-
+          </div>
+        </motion.div>
       </div>
     </section>
   );

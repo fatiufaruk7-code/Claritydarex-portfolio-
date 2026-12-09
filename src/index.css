@@ -6,9 +6,8 @@
 
   --color-bg-main: #080909;
   --color-bg-secondary: #111313;
-  --color-bg-card: #171A1A;
-  --color-bg-elevated: #202424;
-  --color-text-primary: #FFFFFF;
+  --color-bg-surface: #171A1A;
+  --color-text-primary: #F5F5F5;
   --color-text-secondary: #A1A8A5;
   --color-accent-lime: #C8FF35;
   --color-border-subtle: #292E2C;
@@ -20,13 +19,13 @@
     -webkit-text-size-adjust: 100%;
     touch-action: manipulation;
     background-color: #080909;
-    color: #FFFFFF;
+    color: #F5F5F5;
     font-family: var(--font-sans);
   }
 
   body {
     background-color: #080909;
-    color: #FFFFFF;
+    color: #F5F5F5;
     overscroll-behavior-y: contain;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;

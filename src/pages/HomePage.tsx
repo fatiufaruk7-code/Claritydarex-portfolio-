@@ -2,13 +2,8 @@ import React, { useState } from 'react';
 import { AnimatePresence } from 'motion/react';
 import { HeroSection } from '../sections/HeroSection';
 import { AboutSection } from '../sections/AboutSection';
-import { ServicesSection } from '../sections/ServicesSection';
+import { SkillsSection } from '../sections/SkillsSection';
 import { ProjectsSection } from '../sections/ProjectsSection';
-import { WhyChooseSection } from '../sections/WhyChooseSection';
-import { ProcessSection } from '../sections/ProcessSection';
-import { TestimonialsSection } from '../sections/TestimonialsSection';
-import { FaqSection } from '../sections/FaqSection';
-import { CtaSection } from '../sections/CtaSection';
 import { ContactSection } from '../sections/ContactSection';
 import { ProjectModal } from '../components/ProjectModal';
 import { FloatingWhatsApp } from '../components/FloatingWhatsApp';
@@ -25,13 +20,8 @@ export const HomePage: React.FC = () => {
     }
   };
 
-  const handleSelectService = (serviceTitle: string) => {
-    setSelectedProjectType(serviceTitle);
-    scrollToSection('contact');
-  };
-
   const handleStartSimilarProject = (projectName: string) => {
-    setSelectedProjectType(`Project inquiry regarding: ${projectName}`);
+    setSelectedProjectType(projectName);
     scrollToSection('contact');
   };
 
@@ -43,31 +33,16 @@ export const HomePage: React.FC = () => {
         onViewWorkClick={() => scrollToSection('projects')}
       />
 
-      {/* 2. About Darex */}
+      {/* 2. About Section */}
       <AboutSection />
 
-      {/* 3. Services */}
-      <ServicesSection onSelectService={handleSelectService} />
+      {/* 3. Skills Section */}
+      <SkillsSection />
 
-      {/* 4. Projects Showcase */}
+      {/* 4. Projects Section */}
       <ProjectsSection onSelectProject={(proj) => setSelectedProject(proj)} />
 
-      {/* 5. Why Choose Darex */}
-      <WhyChooseSection />
-
-      {/* 6. 4-Step Process */}
-      <ProcessSection />
-
-      {/* 7. Testimonials */}
-      <TestimonialsSection />
-
-      {/* 8. Frequently Asked Questions */}
-      <FaqSection onContactClick={() => scrollToSection('contact')} />
-
-      {/* 9. Call To Action */}
-      <CtaSection onStartProjectClick={() => scrollToSection('contact')} />
-
-      {/* 10. Contact Section with Resilient Persistence */}
+      {/* 5. Contact Section */}
       <ContactSection selectedProjectType={selectedProjectType} />
 
       {/* Project Details Modal */}
@@ -81,7 +56,7 @@ export const HomePage: React.FC = () => {
         )}
       </AnimatePresence>
 
-      {/* Floating Instant WhatsApp Lead Connect */}
+      {/* Direct WhatsApp Shortcut */}
       <FloatingWhatsApp />
     </main>
   );

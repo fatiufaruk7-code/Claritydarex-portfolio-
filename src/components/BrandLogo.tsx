@@ -11,34 +11,28 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   size = 'md',
   className = '',
   showWordmark = true,
-  showSublabel = true,
+  showSublabel = false,
 }) => {
-  const dimensions = {
-    sm: { box: 'w-8 h-8', text: 'text-base', sub: 'text-[9px]' },
-    md: { box: 'w-9 h-9', text: 'text-lg', sub: 'text-[10px]' },
-    lg: { box: 'w-11 h-11', text: 'text-xl', sub: 'text-xs' },
+  const textClass = {
+    sm: 'text-base',
+    md: 'text-lg',
+    lg: 'text-xl',
   }[size];
 
   return (
-    <div className={`flex items-center gap-2.5 select-none whitespace-nowrap shrink-0 ${className}`}>
-      {/* Minimal Geometric Emblem */}
-      <div
-        className={`relative ${dimensions.box} rounded-lg bg-[#171A1A] border border-[#292E2C] flex items-center justify-center transition-colors duration-200 group-hover:border-[#C8FF35]/60 shrink-0`}
-      >
-        <div className="flex items-center justify-center font-mono font-bold tracking-tighter text-sm leading-none">
-          <span className="text-white">D</span>
-          <span className="text-[#C8FF35] -ml-0.5">X</span>
-        </div>
+    <div className={`inline-flex items-center gap-2.5 select-none whitespace-nowrap shrink-0 ${className}`}>
+      <div className="w-7 h-7 rounded-md bg-[#171A1A] border border-[#292E2C] flex items-center justify-center font-mono text-[11px] font-semibold text-[#F5F5F5] tracking-tight shrink-0">
+        FF
       </div>
 
       {showWordmark && (
         <div className="flex flex-col leading-none">
-          <span className={`font-bold tracking-tight text-white font-sans ${dimensions.text}`}>
-            DAREX
+          <span className={`font-semibold tracking-tight text-[#F5F5F5] ${textClass}`}>
+            Clarity<span className="text-[#C8FF35]">.</span>
           </span>
           {showSublabel && (
-            <span className={`font-mono uppercase tracking-[0.18em] text-[#A1A8A5] mt-1 font-medium ${dimensions.sub}`}>
-              Digital Systems
+            <span className="text-[11px] text-[#A1A8A5] mt-1 font-normal">
+              Fatiu Faruk Olorundare
             </span>
           )}
         </div>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUp, Github, Twitter, Instagram, MessageCircle, Globe, ExternalLink } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, Github, Twitter, Instagram, MessageCircle } from 'lucide-react';
 import { COMPANY_INFO } from '../data/company';
 import { BrandLogo } from './BrandLogo';
 import { PWAInstallButton } from './PWAInstallButton';
@@ -8,6 +8,14 @@ import { useSiteSettings } from '../context/SiteSettingsContext';
 interface FooterProps {
   onScrollToSection: (sectionId: string) => void;
 }
+
+const FOOTER_NAV = [
+  { id: 'home', label: 'Home' },
+  { id: 'about', label: 'About' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'contact', label: 'Contact' },
+];
 
 export const Footer: React.FC<FooterProps> = ({ onScrollToSection }) => {
   const { settings } = useSiteSettings();
@@ -30,25 +38,23 @@ export const Footer: React.FC<FooterProps> = ({ onScrollToSection }) => {
   };
 
   return (
-    <footer className="bg-[#080909] border-t border-[#292E2C] pt-16 pb-12 text-[#A1A8A5] text-sm">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-[#292E2C]">
-          
-          {/* Brand Col */}
-          <div className="lg:col-span-2 space-y-4">
+    <footer className="bg-[#080909] pt-16 pb-12 text-[#A1A8A5] text-sm">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[#292E2C]">
+          {/* Brand Column */}
+          <div className="md:col-span-5 space-y-4">
             <BrandLogo size="md" />
             <p className="text-[#A1A8A5] text-sm leading-relaxed max-w-sm">
-              {settings.footer?.description ||
-                'Building digital solutions that move businesses forward. Full-cycle engineering, modern design, and enterprise-grade web development.'}
+              Personal portfolio of Fatiu Faruk Olorundare &mdash; Computer Science student and web developer building clean, responsive digital experiences.
             </p>
-            <div className="pt-2 flex items-center gap-2.5">
+            <div className="pt-2 flex items-center gap-2">
               {socialLinks.github && (
                 <a
                   href={socialLinks.github}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   aria-label="GitHub"
-                  className="w-9 h-9 rounded-lg bg-[#171A1A] border border-[#292E2C] flex items-center justify-center text-[#A1A8A5] hover:text-[#C8FF35] hover:border-[#C8FF35]/50 hover:bg-[#202424] transition-colors duration-150"
+                  className="w-9 h-9 rounded-md bg-[#111313] border border-[#292E2C] flex items-center justify-center text-[#A1A8A5] hover:text-[#C8FF35] hover:border-[#C8FF35]/50 transition-colors"
                 >
                   <Github className="w-4 h-4" strokeWidth={1.5} />
                 </a>
@@ -58,8 +64,8 @@ export const Footer: React.FC<FooterProps> = ({ onScrollToSection }) => {
                   href={socialLinks.twitter}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Twitter"
-                  className="w-9 h-9 rounded-lg bg-[#171A1A] border border-[#292E2C] flex items-center justify-center text-[#A1A8A5] hover:text-[#C8FF35] hover:border-[#C8FF35]/50 hover:bg-[#202424] transition-colors duration-150"
+                  aria-label="X / Twitter"
+                  className="w-9 h-9 rounded-md bg-[#111313] border border-[#292E2C] flex items-center justify-center text-[#A1A8A5] hover:text-[#C8FF35] hover:border-[#C8FF35]/50 transition-colors"
                 >
                   <Twitter className="w-4 h-4" strokeWidth={1.5} />
                 </a>
@@ -68,8 +74,8 @@ export const Footer: React.FC<FooterProps> = ({ onScrollToSection }) => {
                 href={socialLinks.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Instagram Profile"
-                className="w-9 h-9 rounded-lg bg-[#171A1A] border border-[#292E2C] flex items-center justify-center text-[#A1A8A5] hover:text-[#C8FF35] hover:border-[#C8FF35]/50 hover:bg-[#202424] transition-colors duration-150"
+                aria-label="Instagram (@farukfatiu)"
+                className="w-9 h-9 rounded-md bg-[#111313] border border-[#292E2C] flex items-center justify-center text-[#A1A8A5] hover:text-[#C8FF35] hover:border-[#C8FF35]/50 transition-colors"
               >
                 <Instagram className="w-4 h-4" strokeWidth={1.5} />
               </a>
@@ -82,172 +88,97 @@ export const Footer: React.FC<FooterProps> = ({ onScrollToSection }) => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp"
-                className="w-9 h-9 rounded-lg bg-[#171A1A] border border-[#292E2C] flex items-center justify-center text-[#A1A8A5] hover:text-[#C8FF35] hover:border-[#C8FF35]/50 hover:bg-[#202424] transition-colors duration-150"
+                className="w-9 h-9 rounded-md bg-[#111313] border border-[#292E2C] flex items-center justify-center text-[#A1A8A5] hover:text-[#C8FF35] hover:border-[#C8FF35]/50 transition-colors"
               >
                 <MessageCircle className="w-4 h-4" strokeWidth={1.5} />
               </a>
             </div>
           </div>
 
-          {/* Quick Links */}
-          <div>
-            <div className="text-xs font-mono uppercase tracking-wider text-white font-semibold mb-4">
+          {/* Navigation Column */}
+          <div className="md:col-span-3">
+            <div className="text-xs font-mono uppercase tracking-[0.14em] text-[#F5F5F5] mb-4">
               Navigation
             </div>
             <ul className="space-y-2.5 text-sm">
-              <li>
-                <button
-                  onClick={() => onScrollToSection('home')}
-                  className="hover:text-[#C8FF35] transition-colors cursor-pointer"
-                >
-                  Home
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => onScrollToSection('about')}
-                  className="hover:text-[#C8FF35] transition-colors cursor-pointer"
-                >
-                  About Us
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => onScrollToSection('services')}
-                  className="hover:text-[#C8FF35] transition-colors cursor-pointer"
-                >
-                  Services
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => onScrollToSection('projects')}
-                  className="hover:text-[#C8FF35] transition-colors cursor-pointer"
-                >
-                  Case Studies
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => onScrollToSection('why-darex')}
-                  className="hover:text-[#C8FF35] transition-colors cursor-pointer"
-                >
-                  Why Darex
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => onScrollToSection('contact')}
-                  className="hover:text-[#C8FF35] transition-colors cursor-pointer"
-                >
-                  Contact
-                </button>
-              </li>
+              {FOOTER_NAV.map((item) => (
+                <li key={item.id}>
+                  <button
+                    onClick={() => onScrollToSection(item.id)}
+                    className="hover:text-[#C8FF35] transition-colors cursor-pointer"
+                  >
+                    {item.label}
+                  </button>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Services list */}
-          <div>
-            <div className="text-xs font-mono uppercase tracking-wider text-white font-semibold mb-4">
-              Expertise
+          {/* Direct Links Column */}
+          <div className="md:col-span-4">
+            <div className="text-xs font-mono uppercase tracking-[0.14em] text-[#F5F5F5] mb-4">
+              Direct Details
             </div>
             <ul className="space-y-2.5 text-sm">
+              <li className="text-[#F5F5F5]">Lagos, Nigeria</li>
               <li>
-                <button
-                  onClick={() => onScrollToSection('services')}
-                  className="hover:text-[#C8FF35] transition-colors cursor-pointer"
+                <a
+                  href={`mailto:${settings.contact?.email || COMPANY_INFO.email}`}
+                  className="hover:text-[#C8FF35] transition-colors"
                 >
-                  Website Development
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => onScrollToSection('services')}
-                  className="hover:text-[#C8FF35] transition-colors cursor-pointer"
-                >
-                  UI/UX &amp; Design Systems
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => onScrollToSection('services')}
-                  className="hover:text-[#C8FF35] transition-colors cursor-pointer"
-                >
-                  E-commerce Platforms
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => onScrollToSection('services')}
-                  className="hover:text-[#C8FF35] transition-colors cursor-pointer"
-                >
-                  Corporate Portals
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => onScrollToSection('services')}
-                  className="hover:text-[#C8FF35] transition-colors cursor-pointer"
-                >
-                  Maintenance &amp; Support
-                </button>
-              </li>
-            </ul>
-          </div>
-
-          {/* Contact Details */}
-          <div>
-            <div className="text-xs font-mono uppercase tracking-wider text-white font-semibold mb-4">
-              Office
-            </div>
-            <ul className="space-y-2.5 text-sm">
-              <li className="text-white font-medium">{settings.general?.location || COMPANY_INFO.location}</li>
-              <li>
-                <a href={`mailto:${settings.contact?.email || COMPANY_INFO.email}`} className="hover:text-[#C8FF35] transition-colors">
                   {settings.contact?.email || COMPANY_INFO.email}
                 </a>
               </li>
               <li>
-                <a href={`tel:${settings.contact?.phone || COMPANY_INFO.phone}`} className="font-mono hover:text-[#C8FF35] transition-colors">
+                <a
+                  href={`tel:${settings.contact?.phone || COMPANY_INFO.phone}`}
+                  className="font-mono hover:text-[#C8FF35] transition-colors"
+                >
                   {settings.contact?.phone || COMPANY_INFO.phoneFormatted}
                 </a>
               </li>
-              <li className="pt-0.5">
+              <li>
+                <a
+                  href={socialLinks.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-[#C8FF35] hover:underline text-xs font-medium"
+                >
+                  <span>Instagram: @farukfatiu</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+              </li>
+              <li>
                 <a
                   href={COMPANY_INFO.officialWebsite}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#C8FF35] hover:underline transition-colors"
+                  className="inline-flex items-center gap-1 text-xs font-mono hover:text-[#F5F5F5] transition-colors"
                 >
-                  <Globe className="w-3.5 h-3.5" strokeWidth={1.5} />
-                  <span>Darex Website</span>
-                  <ExternalLink className="w-3 h-3 opacity-80" strokeWidth={1.5} />
+                  <span>claritydarex.vercel.app</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
               </li>
-              <li className="pt-2">
+              <li className="pt-1">
                 <PWAInstallButton variant="footer" />
               </li>
             </ul>
           </div>
-
         </div>
 
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#A1A8A5]">
           <div>
-            &copy; {new Date().getFullYear()} {settings.footer?.copyrightText || 'Darex Digital Systems. All rights reserved.'}
+            &copy; {new Date().getFullYear()} Fatiu Faruk Olorundare &middot; Clarity
           </div>
 
-          <div className="flex items-center gap-6">
-            <span>Enterprise Quality &amp; Security</span>
-            <button
-              onClick={scrollToTop}
-              className="flex items-center gap-1.5 text-white hover:text-[#C8FF35] transition-colors cursor-pointer"
-            >
-              <span>Back to Top</span>
-              <ArrowUp className="w-3.5 h-3.5" />
-            </button>
-          </div>
+          <button
+            onClick={scrollToTop}
+            className="inline-flex items-center gap-1.5 text-[#F5F5F5] hover:text-[#C8FF35] transition-colors cursor-pointer"
+          >
+            <span>Back to Top</span>
+            <ArrowUp className="w-3.5 h-3.5" />
+          </button>
         </div>
       </div>
     </footer>

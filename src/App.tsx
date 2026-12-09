@@ -30,7 +30,7 @@ export default function App() {
 
   return (
     <SiteSettingsProvider>
-      <div className="min-h-screen bg-[#080909] text-white flex flex-col font-sans selection:bg-[#C8FF35] selection:text-[#080909] pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]">
+      <div className="min-h-screen bg-[#080909] text-[#F5F5F5] flex flex-col font-sans selection:bg-[#C8FF35] selection:text-[#080909] pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]">
         {/* Network offline/online status indicator */}
         <OfflineIndicator hideBottomBanner={isShowingOfflineFallback} />
 

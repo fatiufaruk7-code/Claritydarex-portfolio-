@@ -2,41 +2,60 @@ import type { ProjectItem } from '../types';
 
 export const PROJECTS_DATA: ProjectItem[] = [
   {
+    id: 'personal-portfolio',
+    title: 'Personal Portfolio Website',
+    category: 'Portfolio',
+    shortDescription:
+      'My personal developer portfolio (Clarity / Darex) built to present my work, technical skills, and direct contact workflow with clean responsive design and Web3Forms email integration.',
+    fullDescription:
+      'Designed and engineered as a dedicated personal web presence for Fatiu Faruk Olorundare. Built with React, TypeScript, Tailwind CSS, and Vite, deployed on Vercel with progressive web app support and an integrated Web3Forms contact pipeline.',
+    image: '',
+    technologies: ['HTML5', 'CSS3', 'JavaScript', 'React', 'Tailwind CSS', 'Vercel'],
+    client: 'Personal Project',
+    year: '2026',
+    liveUrl: 'https://claritydarex.vercel.app/',
+    results: [
+      'Responsive single-page editorial layout engineered for mobile and desktop viewports',
+      'Direct email inquiry pipeline powered by Web3Forms without third-party backend dependencies',
+      'Configured for fast static edge deployment on Vercel with PWA offline support',
+    ],
+  },
+  {
+    id: 'clarity-restaurant',
+    title: 'Clarity Restaurant',
+    category: 'Web Apps',
+    shortDescription:
+      'A modern restaurant website featuring structured menu browsing, visual dish showcases, and a streamlined table reservation flow.',
+    fullDescription:
+      'Clarity Restaurant is a responsive hospitality web project focused on clean menu readability, structured dining sections, and intuitive mobile-friendly table booking and customer inquiry interactions.',
+    image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80',
+    technologies: ['HTML5', 'CSS3', 'JavaScript', 'Responsive Web Design', 'UI Design'],
+    client: 'Web Concept',
+    year: '2025',
+    liveUrl: 'https://claritydarex.vercel.app/',
+    results: [
+      'Structured dining menu presentation optimized for fast scanning on mobile screens',
+      'Clear typography and balanced layout hierarchy across desktop and tablet breakpoints',
+      'Accessible navigation and interactive reservation inquiry workflow',
+    ],
+  },
+  {
     id: 'apex-logistics',
     title: 'Apex Global Freight & Tracking Architecture',
     category: 'Corporate',
     shortDescription:
-      'A commanding corporate website concept and shipment tracking interface engineered for freight and supply chain businesses.',
+      'A corporate logistics web concept featuring shipment tracking views, quotation estimators, and structured service directories.',
     fullDescription:
-      'Engineered as an enterprise corporate demonstration showcasing interactive freight quotation calculators, shipment status tracking interfaces, multi-location facility directories, and instant lead routing with sub-second page performance.',
+      'Built as a corporate web interface concept showcasing interactive freight quotation calculators, shipment status views, facility directories, and responsive layout structure.',
     image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80',
-    technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'Cloud Functions'],
-    client: 'Design & Solution Prototype',
+    technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Vite'],
+    client: 'Web Concept',
     year: '2025',
     liveUrl: 'https://apex-logistics-preview.darex.internal',
     results: [
-      'Engineered for sub-0.9s First Contentful Paint with zero layout shift',
-      'Interactive shipment cost estimator and instant inquiry routing',
-      'Fluid responsiveness tested across mobile phones, tablets, and desktops',
-    ],
-  },
-  {
-    id: 'savoria-bistro',
-    title: 'Savoria Culinary & Table Reservation System',
-    category: 'Web Apps',
-    shortDescription:
-      'An immersive dining website concept featuring interactive menus, dietary filters, and online reservation workflows.',
-    fullDescription:
-      'Built to demonstrate high-end hospitality web design. Features interactive seasonal menu previews with allergen filtering, an intuitive multi-step table reservation workflow, and atmospheric visual typography.',
-    image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80',
-    technologies: ['React', 'Motion', 'Tailwind CSS', 'Reservation UI', 'PWA'],
-    client: 'Design & Solution Prototype',
-    year: '2025',
-    liveUrl: 'https://savoria-bistro-preview.darex.internal',
-    results: [
-      'Interactive real-time party size and time slot reservation selector',
-      'Smooth micro-animations and optimized high-resolution food galleries',
-      'Instant mobile booking UX with zero friction',
+      'Interactive shipment cost estimator and structured quote workflow',
+      'Responsive layout tested across mobile phones, tablets, and desktops',
+      'Clean component architecture with fast initial page render',
     ],
   },
   {
@@ -44,18 +63,18 @@ export const PROJECTS_DATA: ProjectItem[] = [
     title: 'LuxeAura Modern E-commerce Storefront',
     category: 'E-commerce',
     shortDescription:
-      'A high-performance headless e-commerce store with instant product search, filtered collections, and streamlined checkout.',
+      'A digital storefront prototype featuring client-side product filtering, variant selectors, and a structured bag workflow.',
     fullDescription:
-      'A modern apparel and lifestyle digital store prototype demonstrating instant client-side product filtering, interactive color/size selectors, sliding bag drawers, and multi-step checkout architecture.',
+      'An apparel and lifestyle digital store concept demonstrating client-side catalog filtering, interactive size and color selectors, slide-over shopping bag state, and clean checkout layout.',
     image: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=80',
-    technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Checkout UI', 'REST APIs'],
-    client: 'Design & Solution Prototype',
+    technologies: ['React', 'TypeScript', 'Tailwind CSS', 'REST APIs'],
+    client: 'Web Concept',
     year: '2024',
     liveUrl: 'https://luxeaura-store-preview.darex.internal',
     results: [
-      'Instant client-side catalog filtering with zero perceptible lag',
-      'Streamlined multi-step checkout workflow with payment gateway readiness',
-      'Optimized image loading with responsive progressive web standards',
+      'Client-side catalog filtering and instant category switching',
+      'Structured product detail and shopping bag drawer interactions',
+      'Responsive grid layout adapting cleanly from mobile to desktop',
     ],
   },
   {
@@ -63,18 +82,18 @@ export const PROJECTS_DATA: ProjectItem[] = [
     title: 'Kaelen Vance Architectural Monograph',
     category: 'Portfolio',
     shortDescription:
-      'A minimalist, editorial architectural portfolio highlighting spatial projects and structural photography.',
+      'An editorial architectural showcase emphasizing structured grids, strong typography, and spatial photography.',
     fullDescription:
-      'An editorial digital monograph showcasing architectural works. Engineered with full-bleed photographic grids, refined typographic scale, fluid project transitions, and responsive floorplan galleries.',
+      'A minimalist editorial showcase highlighting architectural projects with clean photographic framing, typographic contrast, and responsive gallery layouts.',
     image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
-    technologies: ['React', 'Tailwind CSS', 'Vite', 'Full-bleed Grids', 'SVG Overlays'],
-    client: 'Design & Solution Prototype',
+    technologies: ['React', 'Tailwind CSS', 'Vite', 'Responsive Grids'],
+    client: 'Web Concept',
     year: '2024',
     liveUrl: 'https://kaelen-vance-preview.darex.internal',
     results: [
-      'High-contrast typography pairing with generous negative space',
-      'Progressive lazy loading for high-resolution project photography',
-      'Strict accessibility compliance and clean semantic HTML markup',
+      'High-contrast editorial typography with generous whitespace',
+      'Lazy-loaded gallery photography across responsive breakpoints',
+      'Semantic HTML structure and keyboard-friendly navigation',
     ],
   },
   {
@@ -82,18 +101,18 @@ export const PROJECTS_DATA: ProjectItem[] = [
     title: 'Horizon Academy Educational Portal System',
     category: 'Portals',
     shortDescription:
-      'A unified academic portal layout for admissions management, course schedules, and departmental resource directories.',
+      'An academic portal interface for course directories, schedules, and student admissions inquiries.',
     fullDescription:
-      'Demonstrates a clean, accessible educational portal interface designed for students, faculty, and applicants. Features structured course catalogues, event schedules, admissions inquiry forms, and campus announcements.',
+      'An accessible educational portal layout designed for students and applicants, featuring structured course catalogues, schedules, and validated admissions inquiry forms.',
     image: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80',
-    technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Role-based Views', 'State Management'],
-    client: 'Design & Solution Prototype',
+    technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Form Validation'],
+    client: 'Web Concept',
     year: '2024',
     liveUrl: 'https://horizon-academy-preview.darex.internal',
     results: [
-      'Intuitive department navigation and searchable academic directory',
-      'Streamlined online inquiry forms with client-side field validation',
-      'Accessible WCAG AA contrast standards throughout all interactive elements',
+      'Searchable course directory and department organization',
+      'Validated admissions inquiry forms with clear user feedback',
+      'High-contrast accessible interface across interactive elements',
     ],
   },
 ];
