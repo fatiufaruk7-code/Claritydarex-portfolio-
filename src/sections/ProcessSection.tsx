@@ -20,24 +20,24 @@ export const ProcessSection: React.FC = () => {
   };
 
   return (
-    <section id="process" className="py-24 bg-[#07090e] border-t border-slate-800/80 relative">
+    <section id="process" className="py-24 bg-[#111313] border-t border-[#292E2C] relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.5 }}
-          className="max-w-3xl mb-16"
+          transition={{ duration: 0.35 }}
+          className="max-w-3xl mb-14"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-950/60 border border-blue-800/40 text-xs font-mono text-blue-400 mb-4">
-            <span>METHODOLOGY & EXECUTION</span>
+          <div className="text-xs font-mono uppercase tracking-wider text-[#C8FF35] font-semibold mb-3">
+            Methodology &amp; Execution
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Our 4-Step Engineering & Delivery Lifecycle.
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight text-balance">
+            Our 4-Step Engineering &amp; Delivery Lifecycle.
           </h2>
-          <p className="mt-4 text-slate-300 text-base sm:text-lg">
+          <p className="mt-4 text-[#A1A8A5] text-base sm:text-lg leading-relaxed">
             A battle-tested workflow ensuring transparency, predictable delivery milestones, and flawless technical execution from kickoff to launch.
           </p>
         </motion.div>
@@ -49,47 +49,46 @@ export const ProcessSection: React.FC = () => {
             return (
               <motion.div
                 key={idx}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-50px' }}
-                transition={{ duration: 0.4, delay: idx * 0.1 }}
-                whileHover={{ y: -6, transition: { duration: 0.2 } }}
-                className="group bg-[#0d1017] border border-slate-800 rounded-2xl p-6 relative flex flex-col justify-between hover:border-slate-700 transition-all shadow-lg hover:shadow-2xl hover:shadow-black/60"
+                transition={{ duration: 0.3, delay: idx * 0.05 }}
+                className="group bg-[#171A1A] border border-[#292E2C] hover:border-[#C8FF35]/50 rounded-xl p-6 relative flex flex-col justify-between transition-colors duration-200"
               >
                 <div>
-                  {/* Step number badge & icon */}
+                  {/* Step number & icon */}
                   <div className="flex items-center justify-between mb-5">
-                    <span className="text-2xl font-mono font-extrabold text-slate-700 group-hover:text-blue-500 transition-colors">
+                    <span className="text-2xl font-mono font-extrabold text-[#A1A8A5] group-hover:text-[#C8FF35] transition-colors tabular-nums">
                       {step.stepNumber}
                     </span>
                     <ClassicIcon
                       icon={icon}
                       size="md"
                       variant={variant}
-                      strokeWidth={1.35}
+                      strokeWidth={1.5}
                     />
                   </div>
 
-                  <h3 className="text-xl font-bold text-white mb-1 group-hover:text-blue-400 transition-colors">
+                  <h3 className="text-xl font-bold text-white mb-1 group-hover:text-[#C8FF35] transition-colors">
                     {step.title}
                   </h3>
-                  <div className="text-xs font-mono text-blue-400 mb-3">
+                  <div className="text-xs font-mono text-[#C8FF35] mb-3">
                     {step.subtitle}
                   </div>
-                  <p className="text-sm text-slate-300 leading-relaxed mb-6">
+                  <p className="text-sm text-[#A1A8A5] leading-relaxed mb-6">
                     {step.description}
                   </p>
                 </div>
 
                 {/* Deliverables List */}
-                <div className="pt-4 border-t border-slate-800/80">
-                  <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400 font-semibold mb-2">
-                    Key Deliverables:
+                <div className="pt-4 border-t border-[#292E2C]">
+                  <div className="text-[11px] font-mono uppercase tracking-wider text-[#A1A8A5] font-semibold mb-2.5">
+                    Key Deliverables
                   </div>
-                  <ul className="space-y-1.5">
+                  <ul className="space-y-2">
                     {step.deliverables.map((d, dIdx) => (
-                      <li key={dIdx} className="flex items-center gap-2 text-xs text-slate-300">
-                        <Check className="w-3.5 h-3.5 text-blue-400 shrink-0" strokeWidth={1.5} />
+                      <li key={dIdx} className="flex items-center gap-2 text-xs text-white">
+                        <Check className="w-3.5 h-3.5 text-[#C8FF35] shrink-0" strokeWidth={2} />
                         <span>{d}</span>
                       </li>
                     ))}

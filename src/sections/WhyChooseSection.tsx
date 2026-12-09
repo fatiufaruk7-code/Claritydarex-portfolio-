@@ -36,24 +36,24 @@ export const WhyChooseSection: React.FC = () => {
   };
 
   return (
-    <section id="why-darex" className="py-24 bg-[#090b10] border-t border-slate-800/80 relative">
+    <section id="why-darex" className="py-24 bg-[#080909] border-t border-[#292E2C] relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.5 }}
-          className="max-w-3xl mb-16"
+          transition={{ duration: 0.35 }}
+          className="max-w-3xl mb-14"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-950/60 border border-blue-800/40 text-xs font-mono text-blue-400 mb-4">
-            <span>THE DAREX ADVANTAGE</span>
+          <div className="text-xs font-mono uppercase tracking-wider text-[#C8FF35] font-semibold mb-3">
+            The Darex Advantage
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight text-balance">
             Why Forward-Looking Businesses Choose to Build With Darex.
           </h2>
-          <p className="mt-4 text-slate-300 text-base sm:text-lg">
+          <p className="mt-4 text-[#A1A8A5] text-base sm:text-lg leading-relaxed">
             We partner with businesses seeking durable engineering and distinctive digital presence, grounded in clear communication and transparent execution.
           </p>
         </motion.div>
@@ -65,29 +65,28 @@ export const WhyChooseSection: React.FC = () => {
             return (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-50px' }}
-                transition={{ duration: 0.4, delay: index * 0.07 }}
-                whileHover={{ y: -5, transition: { duration: 0.2 } }}
-                className="group bg-[#0e121a] border border-slate-800/90 rounded-2xl p-6 sm:p-7 hover:border-slate-700 transition-all flex flex-col justify-between shadow-lg hover:shadow-2xl hover:shadow-black/50"
+                transition={{ duration: 0.3, delay: index * 0.04 }}
+                className="group bg-[#171A1A] border border-[#292E2C] hover:border-[#C8FF35]/50 rounded-xl p-6 sm:p-7 transition-colors duration-200 flex flex-col justify-between"
               >
                 <div>
                   <ClassicIcon
                     icon={icon}
                     size="md"
                     variant={variant}
-                    strokeWidth={1.35}
+                    strokeWidth={1.5}
                     className="mb-5"
                   />
-                  <h3 className="text-lg font-bold text-white mb-2 group-hover:text-blue-400 transition-colors">
+                  <h3 className="text-lg font-bold text-white mb-2 group-hover:text-[#C8FF35] transition-colors">
                     {item.title}
                   </h3>
-                  <p className="text-sm text-slate-300 leading-relaxed">{item.description}</p>
+                  <p className="text-sm text-[#A1A8A5] leading-relaxed">{item.description}</p>
                 </div>
 
-                <div className="mt-5 pt-4 border-t border-slate-800/60 flex items-center gap-2 text-xs text-slate-400">
-                  <CheckCircle className="w-3.5 h-3.5 text-emerald-400" strokeWidth={1.5} />
+                <div className="mt-5 pt-4 border-t border-[#292E2C] flex items-center gap-2 text-xs text-[#A1A8A5]">
+                  <CheckCircle className="w-3.5 h-3.5 text-[#C8FF35] shrink-0" strokeWidth={1.8} />
                   <span>Enterprise Quality Standard</span>
                 </div>
               </motion.div>
@@ -96,19 +95,23 @@ export const WhyChooseSection: React.FC = () => {
 
           {/* Value Summary Card */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-50px' }}
-            transition={{ duration: 0.4, delay: WHY_CHOOSE_DAREX.length * 0.07 }}
-            whileHover={{ y: -5, transition: { duration: 0.2 } }}
-            className="bg-gradient-to-br from-blue-950/40 via-indigo-950/20 to-[#0e121a] border border-blue-800/40 rounded-2xl p-6 sm:p-7 flex flex-col justify-center shadow-xl"
+            transition={{ duration: 0.3, delay: WHY_CHOOSE_DAREX.length * 0.04 }}
+            className="bg-[#202424] border border-[#C8FF35]/40 rounded-xl p-6 sm:p-7 flex flex-col justify-between"
           >
-            <h3 className="text-lg font-bold text-white mb-2">Our Operating Promise</h3>
-            <p className="text-sm text-slate-300 leading-relaxed">
-              No bloated retainers. No generic boilerplate. Direct collaboration with senior engineers and designers focused solely on elevating your business.
-            </p>
-            <div className="mt-4 text-xs font-mono text-blue-400 font-medium tracking-wider">
-              // ARCHITECTED FOR RESILIENCE
+            <div>
+              <div className="text-xs font-mono uppercase tracking-wider text-[#C8FF35] font-semibold mb-3">
+                Operating Promise
+              </div>
+              <h3 className="text-xl font-bold text-white mb-3">Our Operating Promise</h3>
+              <p className="text-sm text-[#A1A8A5] leading-relaxed">
+                No bloated retainers. No generic boilerplate. Direct collaboration with senior engineers and designers focused solely on elevating your business.
+              </p>
+            </div>
+            <div className="mt-5 pt-4 border-t border-[#292E2C] text-xs font-mono text-[#C8FF35] font-medium">
+              Architected for Resilience
             </div>
           </motion.div>
         </div>

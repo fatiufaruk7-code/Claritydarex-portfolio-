@@ -71,7 +71,8 @@ export default async function handler(req: any, res: any) {
     const web3FormsKey =
       process.env.VITE_WEB3FORMS_ACCESS_KEY ||
       process.env.WEB3FORMS_ACCESS_KEY ||
-      body.accessKey;
+      body.accessKey ||
+      '44efe719-f9d8-4c4a-c03f-2e3fc8cfb321';
 
     const emailContent =
       formattedEmailBody ||

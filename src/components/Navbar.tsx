@@ -4,20 +4,45 @@ import { BrandLogo } from './BrandLogo';
 import { PWAInstallButton } from './PWAInstallButton';
 import { COMPANY_INFO } from '../data/company';
 
+const NAV_ITEMS = [
+  { id: 'home', label: 'Home' },
+  { id: 'about', label: 'About' },
+  { id: 'services', label: 'Services' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'why-darex', label: 'Why Darex' },
+  { id: 'faq', label: 'FAQ' },
+  { id: 'contact', label: 'Contact' },
+];
+
 export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>('home');
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      setIsScrolled(window.scrollY > 12);
+
+      // Determine active section based on scroll position
+      const scrollPosition = window.scrollY + 140;
+      let current = 'home';
+      for (const item of NAV_ITEMS) {
+        const el = document.getElementById(item.id);
+        if (el && el.offsetTop <= scrollPosition) {
+          current = item.id;
+        }
+      }
+      setActiveSection(current);
     };
+
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const handleNavClick = (sectionId: string) => {
     setMobileMenuOpen(false);
+    setActiveSection(sectionId);
     const element = document.getElementById(sectionId);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
@@ -27,75 +52,52 @@ export const Navbar: React.FC = () => {
   return (
     <header
       id="main-header"
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`sticky top-0 left-0 right-0 z-50 transition-colors duration-200 border-b ${
         isScrolled
-          ? 'bg-[#090a0f]/90 backdrop-blur-md border-b border-slate-800/80 shadow-lg shadow-black/20 py-3.5'
-          : 'bg-transparent py-5'
+          ? 'bg-[#080909]/95 backdrop-blur-md border-[#292E2C]'
+          : 'bg-[#080909]/80 backdrop-blur-sm border-transparent'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
-          {/* Logo */}
+        <div className="flex items-center justify-between gap-6 h-16">
+          {/* Brand Zone */}
           <a
             href="#home"
             onClick={(e) => {
               e.preventDefault();
               handleNavClick('home');
             }}
-            className="focus:outline-none"
+            className="group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8FF35] rounded-lg whitespace-nowrap shrink-0"
             id="navbar-brand-link"
           >
-            <BrandLogo size="md" />
+            <BrandLogo size="sm" showSublabel={false} />
           </a>
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-1 lg:gap-2" aria-label="Main Navigation">
-            <button
-              onClick={() => handleNavClick('home')}
-              className="px-3 py-2 text-sm font-medium text-slate-300 hover:text-white rounded-lg hover:bg-slate-800/50 transition-colors cursor-pointer"
-            >
-              Home
-            </button>
-            <button
-              onClick={() => handleNavClick('about')}
-              className="px-3 py-2 text-sm font-medium text-slate-300 hover:text-white rounded-lg hover:bg-slate-800/50 transition-colors cursor-pointer"
-            >
-              About
-            </button>
-            <button
-              onClick={() => handleNavClick('services')}
-              className="px-3 py-2 text-sm font-medium text-slate-300 hover:text-white rounded-lg hover:bg-slate-800/50 transition-colors cursor-pointer"
-            >
-              Services
-            </button>
-            <button
-              onClick={() => handleNavClick('projects')}
-              className="px-3 py-2 text-sm font-medium text-slate-300 hover:text-white rounded-lg hover:bg-slate-800/50 transition-colors cursor-pointer"
-            >
-              Projects
-            </button>
-            <button
-              onClick={() => handleNavClick('why-darex')}
-              className="px-3 py-2 text-sm font-medium text-slate-300 hover:text-white rounded-lg hover:bg-slate-800/50 transition-colors cursor-pointer"
-            >
-              Why Darex
-            </button>
-            <button
-              onClick={() => handleNavClick('faq')}
-              className="px-3 py-2 text-sm font-medium text-slate-300 hover:text-white rounded-lg hover:bg-slate-800/50 transition-colors cursor-pointer"
-            >
-              FAQ
-            </button>
-            <button
-              onClick={() => handleNavClick('contact')}
-              className="px-3 py-2 text-sm font-medium text-slate-300 hover:text-white rounded-lg hover:bg-slate-800/50 transition-colors cursor-pointer"
-            >
-              Contact
-            </button>
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <button
+                  key={item.id}
+                  onClick={() => handleNavClick(item.id)}
+                  className={`relative px-3 py-2 text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8FF35] rounded-md ${
+                    isActive
+                      ? 'text-[#C8FF35]'
+                      : 'text-[#A1A8A5] hover:text-white'
+                  }`}
+                >
+                  {item.label}
+                  {isActive && (
+                    <span className="absolute bottom-0.5 left-3 right-3 h-[2px] bg-[#C8FF35] rounded-full" />
+                  )}
+                </button>
+              );
+            })}
           </nav>
 
-          {/* Desktop Right CTA */}
-          <div className="hidden md:flex items-center gap-3">
+          {/* Desktop Right Actions */}
+          <div className="hidden md:flex items-center gap-2.5 shrink-0">
             <PWAInstallButton variant="header" />
 
             <a
@@ -103,20 +105,20 @@ export const Navbar: React.FC = () => {
               target="_blank"
               rel="noopener noreferrer"
               title="Visit Darex Official Website"
-              className="hidden lg:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:text-white bg-slate-900/90 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 transition-all shadow-sm"
+              className="hidden xl:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium text-[#A1A8A5] hover:text-white bg-[#171A1A] hover:bg-[#202424] border border-[#292E2C] transition-colors whitespace-nowrap shrink-0"
             >
-              <Globe className="w-3.5 h-3.5 text-emerald-400" strokeWidth={1.5} />
+              <Globe className="w-3.5 h-3.5 text-[#C8FF35]" strokeWidth={1.6} />
               <span>Darex Website</span>
-              <ExternalLink className="w-3 h-3 opacity-60" strokeWidth={1.5} />
+              <ExternalLink className="w-3 h-3 opacity-60" strokeWidth={1.6} />
             </a>
 
             <button
               onClick={() => handleNavClick('contact')}
               id="navbar-get-started-btn"
-              className="relative group inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 active:scale-[0.98] transition-all duration-200 shadow-md shadow-blue-600/30 hover:shadow-blue-600/50 cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold text-[#080909] bg-[#C8FF35] hover:bg-[#d6ff66] active:scale-[0.98] transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8FF35] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080909]"
             >
               <span>Get Started</span>
-              <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={1.5} />
+              <ArrowUpRight className="w-4 h-4" strokeWidth={2} />
             </button>
           </div>
 
@@ -126,10 +128,10 @@ export const Navbar: React.FC = () => {
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label={mobileMenuOpen ? 'Close Menu' : 'Open Menu'}
               aria-expanded={mobileMenuOpen}
-              className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 hover:text-white hover:border-slate-700 transition-colors"
+              className="p-2 rounded-lg bg-[#171A1A] border border-[#292E2C] text-white hover:border-[#C8FF35]/50 transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center"
               id="mobile-menu-toggle-btn"
             >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
@@ -139,72 +141,47 @@ export const Navbar: React.FC = () => {
       {mobileMenuOpen && (
         <div
           id="mobile-nav-dropdown"
-          className="md:hidden bg-[#0d1017]/95 backdrop-blur-xl border-b border-slate-800 px-5 pt-4 pb-6 mt-3 shadow-2xl transition-all"
+          className="md:hidden bg-[#111313] border-t border-b border-[#292E2C] px-4 pt-3 pb-6 shadow-2xl"
         >
-          <div className="flex flex-col space-y-2">
-            <button
-              onClick={() => handleNavClick('home')}
-              className="text-left px-4 py-3 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800/80 transition-colors"
-            >
-              Home
-            </button>
-            <button
-              onClick={() => handleNavClick('about')}
-              className="text-left px-4 py-3 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800/80 transition-colors"
-            >
-              About
-            </button>
-            <button
-              onClick={() => handleNavClick('services')}
-              className="text-left px-4 py-3 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800/80 transition-colors"
-            >
-              Services
-            </button>
-            <button
-              onClick={() => handleNavClick('projects')}
-              className="text-left px-4 py-3 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800/80 transition-colors"
-            >
-              Projects
-            </button>
-            <button
-              onClick={() => handleNavClick('why-darex')}
-              className="text-left px-4 py-3 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800/80 transition-colors"
-            >
-              Why Darex
-            </button>
-            <button
-              onClick={() => handleNavClick('faq')}
-              className="text-left px-4 py-3 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800/80 transition-colors"
-            >
-              FAQ
-            </button>
-            <button
-              onClick={() => handleNavClick('contact')}
-              className="text-left px-4 py-3 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800/80 transition-colors"
-            >
-              Contact
-            </button>
+          <div className="flex flex-col space-y-1">
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <button
+                  key={item.id}
+                  onClick={() => handleNavClick(item.id)}
+                  className={`text-left px-4 py-3 rounded-lg text-sm font-medium transition-colors flex items-center justify-between ${
+                    isActive
+                      ? 'bg-[#171A1A] text-[#C8FF35] border border-[#292E2C]'
+                      : 'text-[#A1A8A5] hover:text-white hover:bg-[#171A1A]'
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  {isActive && <span className="w-1.5 h-1.5 rounded-full bg-[#C8FF35]" />}
+                </button>
+              );
+            })}
 
-            <div className="pt-4 border-t border-slate-800 space-y-2">
+            <div className="pt-4 mt-2 border-t border-[#292E2C] space-y-2.5">
               <PWAInstallButton variant="mobile-nav" />
 
               <a
                 href={COMPANY_INFO.officialWebsite}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-semibold text-blue-300 hover:text-white bg-blue-950/40 border border-blue-800/60 transition-colors"
+                className="w-full flex items-center justify-center gap-2 py-2.5 rounded-lg text-xs font-medium text-white bg-[#171A1A] hover:bg-[#202424] border border-[#292E2C] transition-colors"
               >
-                <Globe className="w-3.5 h-3.5 text-blue-400" strokeWidth={1.5} />
+                <Globe className="w-3.5 h-3.5 text-[#C8FF35]" strokeWidth={1.6} />
                 <span>Visit Darex (claritydarex.vercel.app)</span>
-                <ExternalLink className="w-3 h-3 opacity-70" strokeWidth={1.5} />
+                <ExternalLink className="w-3 h-3 opacity-70" strokeWidth={1.6} />
               </a>
 
               <button
                 onClick={() => handleNavClick('contact')}
-                className="w-full flex items-center justify-center gap-2 py-3 rounded-xl font-semibold text-white bg-blue-600 hover:bg-blue-500 transition-colors shadow-lg shadow-blue-600/30"
+                className="w-full flex items-center justify-center gap-2 py-3 rounded-lg text-sm font-semibold text-[#080909] bg-[#C8FF35] hover:bg-[#d6ff66] transition-colors"
               >
                 <span>Get Started</span>
-                <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} />
+                <ArrowUpRight className="w-4 h-4" strokeWidth={2} />
               </button>
             </div>
           </div>

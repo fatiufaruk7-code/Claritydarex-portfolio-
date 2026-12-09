@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ChevronDown, HelpCircle, ArrowRight } from 'lucide-react';
+import { ChevronDown, ArrowRight } from 'lucide-react';
 
 interface FaqItem {
   question: string;
@@ -48,55 +48,63 @@ export const FaqSection: React.FC<{ onContactClick: () => void }> = ({ onContact
   };
 
   return (
-    <section id="faq" className="py-24 bg-[#07090e] border-t border-slate-800/80 relative">
+    <section id="faq" className="py-24 bg-[#111313] border-t border-[#292E2C] relative">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.5 }}
-          className="text-center max-w-2xl mx-auto mb-16"
+          transition={{ duration: 0.35 }}
+          className="text-center max-w-2xl mx-auto mb-14"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-950/60 border border-blue-800/40 text-xs font-mono text-blue-400 mb-4 shadow-sm">
-            <HelpCircle className="w-3.5 h-3.5" strokeWidth={1.5} />
-            <span>COMMONLY ASKED QUESTIONS</span>
+          <div className="text-xs font-mono uppercase tracking-wider text-[#C8FF35] font-semibold mb-3">
+            Commonly Asked Questions
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight text-balance">
             Frequently Asked Questions
           </h2>
-          <p className="mt-4 text-slate-300 text-base">
+          <p className="mt-4 text-[#A1A8A5] text-base leading-relaxed">
             Everything you need to know about our engineering standards, delivery process, and working with Darex.
           </p>
         </motion.div>
 
         {/* Accordion list */}
-        <div className="space-y-4">
+        <div className="space-y-3">
           {FAQ_ITEMS.map((item, idx) => {
             const isOpen = openIndex === idx;
             return (
               <motion.div
                 key={idx}
-                initial={{ opacity: 0, y: 15 }}
+                initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.35, delay: idx * 0.05 }}
-                className="bg-[#0e121a] border border-slate-800/90 rounded-2xl overflow-hidden transition-all hover:border-slate-700 shadow-md"
+                transition={{ duration: 0.3, delay: idx * 0.04 }}
+                className={`bg-[#171A1A] border rounded-xl overflow-hidden transition-colors duration-200 ${
+                  isOpen ? 'border-[#C8FF35]/50' : 'border-[#292E2C] hover:border-[#3E4643]'
+                }`}
               >
                 <button
                   onClick={() => toggle(idx)}
-                  className="w-full py-5 px-6 text-left flex items-center justify-between gap-4 focus:outline-none group"
+                  aria-expanded={isOpen}
+                  className="w-full py-5 px-6 text-left flex items-center justify-between gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8FF35] group cursor-pointer"
                 >
-                  <span className="text-base font-semibold text-white group-hover:text-blue-300 transition-colors">
+                  <span
+                    className={`text-base font-semibold transition-colors ${
+                      isOpen ? 'text-[#C8FF35]' : 'text-white group-hover:text-[#C8FF35]'
+                    }`}
+                  >
                     {item.question}
                   </span>
                   <div
-                    className={`w-8 h-8 rounded-lg bg-gradient-to-b from-slate-800/80 to-slate-900 border border-slate-700/70 flex items-center justify-center text-slate-400 shrink-0 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.15)] transition-all duration-200 ${
-                      isOpen ? 'rotate-180 text-blue-400 border-blue-500/50 shadow-[0_0_12px_rgba(59,130,246,0.3)]' : 'group-hover:border-slate-600 group-hover:text-slate-200'
+                    className={`w-8 h-8 rounded-lg bg-[#202424] border flex items-center justify-center shrink-0 transition-all duration-200 ${
+                      isOpen
+                        ? 'rotate-180 text-[#080909] bg-[#C8FF35] border-[#C8FF35]'
+                        : 'text-[#A1A8A5] border-[#292E2C] group-hover:text-white'
                     }`}
                   >
-                    <ChevronDown className="w-4 h-4" strokeWidth={1.5} />
+                    <ChevronDown className="w-4 h-4" strokeWidth={1.8} />
                   </div>
                 </button>
 
@@ -106,10 +114,10 @@ export const FaqSection: React.FC<{ onContactClick: () => void }> = ({ onContact
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.25 }}
+                      transition={{ duration: 0.2 }}
                       className="overflow-hidden"
                     >
-                      <div className="px-6 pb-6 pt-1 text-sm text-slate-300 leading-relaxed border-t border-slate-800/60">
+                      <div className="px-6 pb-6 pt-3 text-sm text-[#A1A8A5] leading-relaxed border-t border-[#292E2C]">
                         {item.answer}
                       </div>
                     </motion.div>
@@ -122,15 +130,15 @@ export const FaqSection: React.FC<{ onContactClick: () => void }> = ({ onContact
 
         {/* Bottom prompt */}
         <div className="mt-12 text-center">
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-[#A1A8A5]">
             Have a custom requirement or specialized technical inquiry?
           </p>
           <button
             onClick={onContactClick}
-            className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-blue-400 hover:text-blue-300 transition-colors"
+            className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[#C8FF35] hover:underline transition-colors cursor-pointer"
           >
             <span>Ask us directly in the inquiry form</span>
-            <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />
+            <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.8} />
           </button>
         </div>
 

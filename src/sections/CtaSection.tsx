@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { ArrowRight, Sparkles, Mail } from 'lucide-react';
+import { ArrowRight, Mail } from 'lucide-react';
 import { COMPANY_INFO } from '../data/company';
 
 interface CtaSectionProps {
@@ -9,52 +9,47 @@ interface CtaSectionProps {
 
 export const CtaSection: React.FC<CtaSectionProps> = ({ onStartProjectClick }) => {
   return (
-    <section className="py-20 bg-[#07090e] border-t border-slate-800/80 relative overflow-hidden">
-      {/* Background glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-blue-600/10 rounded-full blur-[120px] pointer-events-none" />
-
+    <section className="py-20 bg-[#080909] border-t border-[#292E2C] relative overflow-hidden">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
         <motion.div
-          initial={{ opacity: 0, scale: 0.95, y: 20 }}
-          whileInView={{ opacity: 1, scale: 1, y: 0 }}
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.5 }}
-          className="bg-gradient-to-b from-[#0d121c] to-[#0a0c12] border border-slate-800/90 rounded-3xl p-10 sm:p-16 shadow-2xl shadow-black/80"
+          transition={{ duration: 0.35 }}
+          className="bg-[#171A1A] border border-[#292E2C] rounded-2xl p-10 sm:p-16"
         >
-          
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-950/60 border border-blue-800/40 text-xs font-mono text-blue-400 mb-6 shadow-sm">
-            <Sparkles className="w-3.5 h-3.5" strokeWidth={1.5} />
-            <span>LET’S COLLABORATE</span>
+          <div className="text-xs font-mono uppercase tracking-wider text-[#C8FF35] font-semibold mb-4">
+            Let&rsquo;s Collaborate
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight text-balance">
             Have a project in mind?
           </h2>
           
-          <p className="mt-4 text-lg sm:text-xl text-slate-300 max-w-2xl mx-auto leading-relaxed">
-            Let's turn your idea into a high-performance digital asset. Our lead engineer is ready to analyze your requirements and architect a high-impact solution.
+          <p className="mt-4 text-base sm:text-lg text-[#A1A8A5] max-w-2xl mx-auto leading-relaxed">
+            Let&rsquo;s turn your idea into a high-performance digital asset. Our lead engineer is ready to analyze your requirements and architect a high-impact solution.
           </p>
 
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
             <button
               onClick={onStartProjectClick}
               id="cta-start-project-btn"
-              className="group inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl text-base font-semibold text-white bg-blue-600 hover:bg-blue-500 active:scale-[0.98] transition-all shadow-[inset_0_1px_0_0_rgba(255,255,255,0.3),0_8px_24px_rgba(37,99,235,0.4)] hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.4),0_10px_30px_rgba(37,99,235,0.55)]"
+              className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg text-base font-semibold text-[#080909] bg-[#C8FF35] hover:bg-[#d6ff66] active:scale-[0.98] transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8FF35] focus-visible:ring-offset-2 focus-visible:ring-offset-[#171A1A]"
             >
               <span>Start a Project</span>
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" strokeWidth={1.5} />
+              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" strokeWidth={2} />
             </button>
 
             <a
               href={`mailto:${COMPANY_INFO.email}`}
-              className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl text-base font-medium text-slate-200 hover:text-white bg-gradient-to-b from-slate-800/90 to-slate-900 border border-slate-700/80 hover:border-slate-600 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.1)] transition-all active:scale-[0.98]"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-lg text-base font-medium text-white bg-[#202424] hover:bg-[#292E2C] border border-[#292E2C] hover:border-[#C8FF35]/50 transition-all duration-150 active:scale-[0.98] whitespace-nowrap"
             >
-              <Mail className="w-4 h-4 text-blue-400" strokeWidth={1.5} />
+              <Mail className="w-4 h-4 text-[#C8FF35]" strokeWidth={1.6} />
               <span>Direct Executive Email</span>
             </a>
           </div>
 
-          <div className="mt-8 text-xs text-slate-400 font-mono">
+          <div className="mt-8 text-xs text-[#A1A8A5] font-mono">
             Average response time: &lt; 24 business hours
           </div>
         </motion.div>

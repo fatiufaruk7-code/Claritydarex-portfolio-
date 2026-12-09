@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Download, Smartphone, Monitor, ArrowDownToLine } from 'lucide-react';
+import { Download, ArrowDownToLine } from 'lucide-react';
 import { usePWAInstall } from '../hooks/usePWAInstall';
 import { PWAInstallModal } from './PWAInstallModal';
 
@@ -30,7 +30,6 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
         return;
       }
     }
-    // If not directly triggerable via beforeinstallprompt (e.g., iOS Safari or browser requires manual install), open guided instructions
     setIsModalOpen(true);
   };
 
@@ -43,9 +42,9 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
           onClick={handleClick}
           id="pwa-install-header-btn"
           title="Install Darex App on your device"
-          className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-blue-400 hover:text-white bg-blue-950/50 hover:bg-blue-900/60 border border-blue-800/40 hover:border-blue-700/60 transition-all shadow-sm active:scale-95 ${className}`}
+          className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium text-[#A1A8A5] hover:text-white bg-[#171A1A] hover:bg-[#202424] border border-[#292E2C] hover:border-[#C8FF35]/50 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${className}`}
         >
-          <ArrowDownToLine className="w-3.5 h-3.5" strokeWidth={2} />
+          <ArrowDownToLine className="w-3.5 h-3.5 text-[#C8FF35]" strokeWidth={1.8} />
           <span>Install App</span>
         </button>
       )}
@@ -54,9 +53,9 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
         <button
           onClick={handleClick}
           id="pwa-install-mobile-btn"
-          className={`w-full flex items-center justify-center gap-2 py-3 rounded-xl text-sm font-semibold text-blue-300 hover:text-white bg-blue-950/60 border border-blue-800/60 hover:bg-blue-900/70 transition-colors shadow-md shadow-blue-950/50 ${className}`}
+          className={`w-full flex items-center justify-center gap-2 py-2.5 rounded-lg text-xs font-medium text-white bg-[#171A1A] hover:bg-[#202424] border border-[#292E2C] transition-colors ${className}`}
         >
-          <ArrowDownToLine className="w-4 h-4 text-blue-400" strokeWidth={2} />
+          <ArrowDownToLine className="w-4 h-4 text-[#C8FF35]" strokeWidth={1.8} />
           <span>Install Darex App</span>
         </button>
       )}
@@ -65,9 +64,9 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
         <button
           onClick={handleClick}
           id="pwa-install-hero-btn"
-          className={`inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-medium text-sm text-slate-300 hover:text-white bg-slate-900/80 hover:bg-slate-800/90 border border-slate-800 hover:border-slate-700 backdrop-blur-sm transition-all shadow-lg active:scale-95 ${className}`}
+          className={`inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg font-medium text-sm text-[#A1A8A5] hover:text-white bg-[#111313] hover:bg-[#171A1A] border border-[#292E2C] hover:border-[#C8FF35]/50 transition-colors cursor-pointer whitespace-nowrap ${className}`}
         >
-          <ArrowDownToLine className="w-4 h-4 text-blue-400" strokeWidth={2} />
+          <ArrowDownToLine className="w-4 h-4 text-[#C8FF35]" strokeWidth={1.8} />
           <span>Install App</span>
         </button>
       )}
@@ -76,7 +75,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
         <button
           onClick={handleClick}
           id="pwa-install-footer-btn"
-          className={`inline-flex items-center gap-1.5 text-xs text-blue-400 hover:text-blue-300 transition-colors font-medium ${className}`}
+          className={`inline-flex items-center gap-1.5 text-xs text-[#C8FF35] hover:underline transition-colors font-medium cursor-pointer ${className}`}
         >
           <Download className="w-3.5 h-3.5" />
           <span>Install Progressive Web App</span>
@@ -87,7 +86,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
         <button
           onClick={handleClick}
           id="pwa-install-floating-btn"
-          className={`fixed bottom-24 right-6 z-40 flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white font-semibold text-xs shadow-xl shadow-blue-600/30 border border-blue-400/30 active:scale-95 transition-all ${className}`}
+          className={`fixed bottom-24 right-5 z-40 flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#C8FF35] hover:bg-[#d6ff66] text-[#080909] font-semibold text-xs shadow-xl transition-colors cursor-pointer ${className}`}
         >
           <ArrowDownToLine className="w-4 h-4" />
           <span>Install App</span>

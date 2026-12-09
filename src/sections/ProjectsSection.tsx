@@ -13,6 +13,7 @@ const DEFAULT_CATEGORIES = ['All', 'Corporate', 'Web Apps', 'E-commerce', 'Portf
 export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProject }) => {
   const projects = PROJECTS_DATA;
   const [activeCategory, setActiveCategory] = useState<string>('All');
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
   const categories = useMemo(() => {
     const set = new Set<string>();
@@ -30,137 +31,150 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
   }, [projects, activeCategory]);
 
   return (
-    <section id="projects" className="py-24 bg-[#07090e] border-t border-slate-800/80 relative">
+    <section id="projects" className="py-24 bg-[#111313] border-t border-[#292E2C] relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Title */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.5 }}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12"
+          transition={{ duration: 0.35 }}
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12"
         >
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-950/60 border border-blue-800/40 text-xs font-mono text-blue-400 mb-4 shadow-sm">
-              <Layers className="w-3.5 h-3.5 text-blue-400" strokeWidth={1.5} />
-              <span>FEATURED WORK & PROTOTYPES</span>
+            <div className="text-xs font-mono uppercase tracking-wider text-[#C8FF35] font-semibold mb-3">
+              Featured Work &amp; Prototypes
             </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-              Engineered Solutions & Interactive Demonstrations.
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight text-balance">
+              Engineered Solutions &amp; Interactive Demonstrations.
             </h2>
-            <p className="mt-4 text-slate-300 text-base sm:text-lg">
+            <p className="mt-4 text-[#A1A8A5] text-base sm:text-lg leading-relaxed">
               Explore the modern web platforms, e-commerce storefronts, and digital portals we design and build with clean code, sub-second performance, and responsive interfaces.
             </p>
           </div>
 
-          {/* Category Filter Pills */}
-          <div className="flex flex-wrap gap-2">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setActiveCategory(cat)}
-                className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
-                  activeCategory.toLowerCase() === cat.toLowerCase()
-                    ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30'
-                    : 'bg-slate-900/90 text-slate-400 hover:text-white hover:bg-slate-800 border border-slate-800'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
+          {/* Interactive Filter Bar */}
+          <div className="flex flex-wrap items-center gap-1.5 p-1 bg-[#171A1A] border border-[#292E2C] rounded-xl self-start lg:self-auto">
+            {categories.map((cat) => {
+              const isSelected = activeCategory.toLowerCase() === cat.toLowerCase();
+              return (
+                <button
+                  key={cat}
+                  onClick={() => setActiveCategory(cat)}
+                  className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors duration-150 cursor-pointer whitespace-nowrap ${
+                    isSelected
+                      ? 'bg-[#C8FF35] text-[#080909]'
+                      : 'text-[#A1A8A5] hover:text-white hover:bg-[#202424]'
+                  }`}
+                >
+                  {cat}
+                </button>
+              );
+            })}
           </div>
         </motion.div>
 
-        {/* Projects Grid with Smooth Layout Animation */}
-        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {/* Projects Grid */}
+        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <AnimatePresence>
-            {filteredProjects.map((project, index) => (
-              <motion.div
-                key={project.id}
-                layout
-                initial={{ opacity: 0, scale: 0.95, y: 20 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.35, delay: index * 0.05 }}
-                whileHover={{ y: -6, transition: { duration: 0.2 } }}
-                className="group bg-[#0d1017] border border-slate-800 rounded-2xl overflow-hidden flex flex-col justify-between hover:border-slate-700 transition-all duration-300 hover:shadow-2xl hover:shadow-black/60"
-              >
-                <div>
-                  {/* Project Image Preview with Overlay */}
-                  <div className="relative h-56 w-full overflow-hidden bg-slate-900">
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                      loading="lazy"
-                      referrerPolicy="no-referrer"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0d1017] via-transparent to-transparent opacity-80" />
-                    <div className="absolute top-4 left-4">
-                      <span className="px-3 py-1 rounded-full text-xs font-mono font-medium tracking-wide bg-[#0d1017]/90 text-blue-400 border border-slate-700/60 backdrop-blur">
-                        {project.category}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Project Content */}
-                  <div className="p-6">
-                    <div className="flex items-center justify-between text-xs font-mono text-slate-500 mb-2">
-                      <span>{project.client || 'Client Showcase'}</span>
-                      <span>{project.year}</span>
-                    </div>
-
-                    <h3 className="text-xl font-bold text-white group-hover:text-blue-400 transition-colors line-clamp-1">
-                      {project.title}
-                    </h3>
-
-                    <p className="mt-2 text-sm text-slate-300 line-clamp-2 leading-relaxed">
-                      {project.shortDescription}
-                    </p>
-
-                    {/* Technologies Tags */}
-                    <div className="mt-4 flex flex-wrap gap-1.5">
-                      {project.technologies.slice(0, 3).map((tech, tIdx) => (
-                        <span
-                          key={tIdx}
-                          className="px-2 py-0.5 rounded-md bg-slate-900/80 border border-slate-800 text-[11px] font-mono text-slate-400"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                      {project.technologies.length > 3 && (
-                        <span className="px-1.5 py-0.5 rounded-md text-[11px] font-mono text-slate-500">
-                          +{project.technologies.length - 3}
-                        </span>
+            {filteredProjects.map((project, index) => {
+              const isImageBroken = failedImages[project.id];
+              return (
+                <motion.div
+                  key={project.id}
+                  layout
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.3, delay: index * 0.04 }}
+                  className="group bg-[#171A1A] border border-[#292E2C] hover:border-[#C8FF35]/50 rounded-xl overflow-hidden flex flex-col justify-between transition-colors duration-200"
+                >
+                  <div>
+                    {/* Project Image Preview */}
+                    <div className="relative h-56 w-full overflow-hidden bg-[#202424] border-b border-[#292E2C]">
+                      {!isImageBroken ? (
+                        <img
+                          src={project.image}
+                          alt={project.title}
+                          className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                          loading="lazy"
+                          referrerPolicy="no-referrer"
+                          onError={() =>
+                            setFailedImages((prev) => ({ ...prev, [project.id]: true }))
+                          }
+                        />
+                      ) : (
+                        <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-[#202424]">
+                          <Layers className="w-8 h-8 text-[#C8FF35] mb-2" strokeWidth={1.5} />
+                          <span className="text-xs font-mono text-[#A1A8A5]">{project.category}</span>
+                        </div>
                       )}
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#171A1A]/90 via-transparent to-transparent" />
+                    </div>
+
+                    {/* Project Content */}
+                    <div className="p-6">
+                      <div className="flex items-center gap-2 text-xs font-mono text-[#A1A8A5] mb-2.5">
+                        <span className="text-[#C8FF35] font-semibold">{project.category}</span>
+                        <span aria-hidden="true">&middot;</span>
+                        <span>{project.client || 'Client Showcase'}</span>
+                        <span aria-hidden="true">&middot;</span>
+                        <span className="tabular-nums">{project.year}</span>
+                      </div>
+
+                      <h3 className="text-xl font-bold text-white group-hover:text-[#C8FF35] transition-colors line-clamp-1">
+                        {project.title}
+                      </h3>
+
+                      <p className="mt-2 text-sm text-[#A1A8A5] line-clamp-2 leading-relaxed">
+                        {project.shortDescription}
+                      </p>
+
+                      {/* Unboxed Technologies Stack */}
+                      <div className="mt-4 pt-3 border-t border-[#292E2C] flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-mono text-[#A1A8A5]">
+                        {project.technologies.slice(0, 3).map((tech, tIdx) => (
+                          <React.Fragment key={tIdx}>
+                            <span>{tech}</span>
+                            {tIdx < Math.min(project.technologies.length, 3) - 1 && (
+                              <span className="text-[#292E2C]" aria-hidden="true">/</span>
+                            )}
+                          </React.Fragment>
+                        ))}
+                        {project.technologies.length > 3 && (
+                          <span className="text-[#C8FF35]">
+                            +{project.technologies.length - 3}
+                          </span>
+                        )}
+                      </div>
                     </div>
                   </div>
-                </div>
 
-                {/* Footer Action Bar */}
-                <div className="p-6 pt-0 flex items-center justify-between border-t border-slate-800/60 mt-4">
-                  <button
-                    onClick={() => onSelectProject(project)}
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-blue-400 hover:text-blue-300 transition-colors pt-4 cursor-pointer"
-                  >
-                    <span>View Architecture Specs</span>
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </button>
-
-                  {project.liveUrl && (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="p-2 rounded-xl bg-slate-900 text-slate-400 hover:text-white hover:bg-slate-800 border border-slate-800 mt-4 transition-colors"
-                      title="Launch live demonstration"
+                  {/* Footer Action Bar */}
+                  <div className="px-6 py-4 flex items-center justify-between border-t border-[#292E2C] bg-[#111313]/50">
+                    <button
+                      onClick={() => onSelectProject(project)}
+                      className="inline-flex items-center gap-2 text-sm font-semibold text-[#C8FF35] hover:text-[#d6ff66] transition-colors cursor-pointer"
                     >
-                      <ExternalLink className="w-4 h-4" />
-                    </a>
-                  )}
-                </div>
-              </motion.div>
-            ))}
+                      <span>View Architecture Specs</span>
+                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    </button>
+
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="p-2 rounded-lg bg-[#202424] text-[#A1A8A5] hover:text-[#C8FF35] border border-[#292E2C] hover:border-[#C8FF35]/50 transition-colors"
+                        title="Launch live demonstration"
+                        aria-label={`Launch ${project.title} demonstration`}
+                      >
+                        <ExternalLink className="w-4 h-4" />
+                      </a>
+                    )}
+                  </div>
+                </motion.div>
+              );
+            })}
           </AnimatePresence>
         </motion.div>
       </div>

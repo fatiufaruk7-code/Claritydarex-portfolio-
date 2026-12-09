@@ -1,5 +1,4 @@
 import { COMPANY_INFO } from '../data/company';
-import type { ContactSubmission } from '../types';
 
 export interface SubmitInquiryParams {
   name: string;
@@ -17,13 +16,14 @@ export interface SubmissionResponse {
   message: string;
 }
 
-const PRIMARY_RECIPIENT_EMAIL = 'fatiufaruk7@gmail.com';
+/**
+ * Official Web3Forms Access Key for Darex Portfolio
+ */
+export const DEFAULT_WEB3FORMS_ACCESS_KEY = '44efe719-f9d8-4c4a-c03f-2e3fc8cfb321';
 
 /**
- * Submits a Project Request from the Darex website.
- * Sends the submission directly to fatiufaruk7@gmail.com.
- * Uses Web3Forms via VITE_WEB3FORMS_ACCESS_KEY, with fallback to Vercel /api/contact
- * and direct FormSubmit email delivery.
+ * Submits contact form data to Web3Forms (https://api.web3forms.com/submit).
+ * Uses the official Web3Forms integration method for React/Vite.
  */
 export async function submitContactInquiry(
   params: SubmitInquiryParams
@@ -34,12 +34,11 @@ export async function submitContactInquiry(
   const company = params.company?.trim() || 'Not specified';
   const projectType = params.projectType.trim() || 'Website Development';
   const budget = params.budget?.trim() || 'Flexible / Discussion';
-  const timeline = params.timeline?.trim() || 'Standard (3-4 weeks)';
   const message = params.message.trim();
 
-  // Validate required fields
+  // 1. Client-side field validations
   if (!name || name.length < 2) {
-    throw new Error('Please provide your name (at least 2 characters).');
+    throw new Error('Please enter your full name (at least 2 characters).');
   }
 
   const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -52,175 +51,97 @@ export async function submitContactInquiry(
   }
 
   if (!message || message.length < 8) {
-    throw new Error('Please provide your project goals & requirements (at least 8 characters).');
+    throw new Error('Please describe your project goals & requirements (at least 8 characters).');
   }
 
-  // Format submission date/time
+  // Submission timestamp
   const submissionDateTime = new Date().toLocaleString('en-US', {
     dateStyle: 'full',
     timeStyle: 'medium',
   });
 
-  // Structured plain-text email body matching exact user specification
+  // Structured message body presented clearly in the recipient's email
   const formattedEmailBody = [
-    'Darex Digital Systems',
-    'New Project Request',
+    'Darex Digital Systems — New Project Request',
+    '==========================================',
     '',
-    `Phone / WhatsApp:`,
-    phone,
+    `Client Name: ${name}`,
+    `Email: ${email}`,
+    `Phone / WhatsApp: ${phone}`,
+    `Company / Brand: ${company}`,
+    `Service Category: ${projectType}`,
+    `Estimated Budget: ${budget}`,
     '',
-    `Company / Brand:`,
-    company,
-    '',
-    `Service Category:`,
-    projectType,
-    '',
-    `Estimated Budget:`,
-    budget,
-    '',
-    `Project Goals & Requirements:`,
+    'Project Goals & Requirements:',
     message,
     '',
-    `Submission Date & Time:`,
-    submissionDateTime,
+    `Submission Date & Time: ${submissionDateTime}`,
   ].join('\n');
 
-  // Web3Forms Access Key from environment variable
-  const web3FormsAccessKey =
-    typeof import.meta !== 'undefined' && import.meta.env?.VITE_WEB3FORMS_ACCESS_KEY
+  // Retrieve access key: checks Vite env first, falls back to the provided Web3Forms key
+  const accessKey =
+    (typeof import.meta !== 'undefined' && import.meta.env?.VITE_WEB3FORMS_ACCESS_KEY
       ? String(import.meta.env.VITE_WEB3FORMS_ACCESS_KEY).trim()
-      : '';
+      : '') || DEFAULT_WEB3FORMS_ACCESS_KEY;
 
-  // 1. Primary delivery: Web3Forms (if VITE_WEB3FORMS_ACCESS_KEY is configured)
-  if (web3FormsAccessKey) {
-    try {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 10000);
-
-      const response = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          access_key: web3FormsAccessKey,
-          subject: 'New Darex Project Request',
-          from_name: 'Darex Digital Systems',
-          name,
-          email,
-          'Phone / WhatsApp': phone,
-          'Company / Brand': company,
-          'Service Category': projectType,
-          'Estimated Budget': budget,
-          'Project Goals & Requirements': message,
-          'Submission Date & Time': submissionDateTime,
-          message: formattedEmailBody,
-        }),
-        signal: controller.signal,
-      });
-
-      clearTimeout(timeoutId);
-
-      const data = await response.json().catch(() => ({}));
-      if (response.ok && (data.success || data.message?.includes('successfully'))) {
-        return {
-          success: true,
-          message: "Project request sent successfully! I'll get back to you shortly.",
-        };
-      }
-    } catch {
-      // Fallback to secondary methods below
-    }
+  if (!accessKey) {
+    throw new Error('Web3Forms access key is missing. Please configure VITE_WEB3FORMS_ACCESS_KEY.');
   }
 
-  // 2. Secondary delivery: /api/contact (Vercel serverless function or dev proxy)
-  try {
-    const apiController = new AbortController();
-    const apiTimeout = setTimeout(() => apiController.abort(), 8000);
+  // Official Web3Forms API payload
+  const payload = {
+    access_key: accessKey,
+    name,
+    email,
+    subject: `New Darex Project Request - ${name}`,
+    from_name: 'Darex Portfolio',
+    phone,
+    company,
+    service_category: projectType,
+    estimated_budget: budget,
+    project_goals: message,
+    submission_time: submissionDateTime,
+    message: formattedEmailBody,
+  };
 
-    const apiResponse = await fetch('/api/contact', {
+  try {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 12000);
+
+    const response = await fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         Accept: 'application/json',
       },
-      body: JSON.stringify({
-        name,
-        email,
-        phone,
-        company,
-        projectType,
-        budget,
-        timeline,
-        message,
-        formattedEmailBody,
-        submissionDateTime,
-      }),
-      signal: apiController.signal,
-    }).catch(() => null);
+      body: JSON.stringify(payload),
+      signal: controller.signal,
+    });
 
-    clearTimeout(apiTimeout);
+    clearTimeout(timeoutId);
 
-    if (apiResponse && apiResponse.ok) {
-      const resData = await apiResponse.json().catch(() => ({}));
-      if (resData.success) {
-        return {
-          success: true,
-          message: "Project request sent successfully! I'll get back to you shortly.",
-        };
-      }
-    }
-  } catch {
-    // Continue to direct FormSubmit fallback
-  }
+    const data = await response.json().catch(() => ({}));
 
-  // 3. Fallback delivery: FormSubmit AJAX directly targeting fatiufaruk7@gmail.com
-  try {
-    const fsController = new AbortController();
-    const fsTimeout = setTimeout(() => fsController.abort(), 9000);
-
-    const formSubmitRes = await fetch(
-      `https://formsubmit.co/ajax/${PRIMARY_RECIPIENT_EMAIL}`,
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          name,
-          email,
-          'Phone / WhatsApp': phone,
-          'Company / Brand': company,
-          'Service Category': projectType,
-          'Estimated Budget': budget,
-          'Project Goals & Requirements': message,
-          'Submission Date & Time': submissionDateTime,
-          _subject: 'New Darex Project Request',
-          _replyto: email,
-          _template: 'table',
-          _captcha: 'false',
-          message: formattedEmailBody,
-        }),
-        signal: fsController.signal,
-      }
-    ).catch(() => null);
-
-    clearTimeout(fsTimeout);
-
-    if (formSubmitRes && formSubmitRes.ok) {
+    // Web3Forms returns { success: true, message: "..." } on successful dispatch
+    if (response.ok && (data.success || data.message?.toLowerCase().includes('success'))) {
       return {
         success: true,
         message: "Project request sent successfully! I'll get back to you shortly.",
       };
     }
-  } catch {
-    // Handled below
-  }
 
-  // If all delivery options failed or network is down
-  throw new Error('Something went wrong. Please try again or contact me directly on WhatsApp.');
+    // Web3Forms error message (e.g., domain verification, rate limiting, or key issues)
+    const serverMessage = data.message || `Submission failed with status code ${response.status}.`;
+    throw new Error(serverMessage);
+  } catch (err: unknown) {
+    if (err instanceof Error) {
+      if (err.name === 'AbortError') {
+        throw new Error('The request timed out. Please check your internet connection and try again.');
+      }
+      throw err;
+    }
+    throw new Error('An unexpected network error occurred while submitting. Please try again.');
+  }
 }
 
 /**
@@ -251,7 +172,7 @@ export function buildMailtoInquiryUrl(details?: {
   phone?: string;
   budget?: string;
 }): string {
-  const recipient = PRIMARY_RECIPIENT_EMAIL;
+  const recipient = COMPANY_INFO.email || 'fatiufaruk7@gmail.com';
   const subject = `New Darex Project Request - ${details?.name || 'New Client'}`;
   const body = details?.name
     ? `Darex Digital Systems\nNew Project Request\n\nPhone / WhatsApp: ${details.phone || 'N/A'}\nCompany / Brand: ${details.company || 'N/A'}\nService Category: ${details.projectType || 'Website Development'}\nEstimated Budget: ${details.budget || 'Flexible'}\n\nProject Goals & Requirements:\n${details.message || ''}`

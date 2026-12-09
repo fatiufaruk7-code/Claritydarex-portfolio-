@@ -19,7 +19,10 @@ function contactApiPlugin() {
             try {
               const body = JSON.parse(bodyStr || '{}');
               const recipient = 'fatiufaruk7@gmail.com';
-              const web3Key = process.env.VITE_WEB3FORMS_ACCESS_KEY || body.accessKey;
+              const web3Key =
+                process.env.VITE_WEB3FORMS_ACCESS_KEY ||
+                body.accessKey ||
+                '44efe719-f9d8-4c4a-c03f-2e3fc8cfb321';
 
               const dateFormatted =
                 body.submissionDateTime ||
@@ -165,8 +168,8 @@ export default defineConfig(() => {
           name: 'Darex',
           short_name: 'Darex',
           description: 'Darex — Building Digital Solutions That Move Businesses Forward.',
-          theme_color: '#090a0f',
-          background_color: '#090a0f',
+          theme_color: '#080909',
+          background_color: '#080909',
           display: 'standalone',
           display_override: ['window-controls-overlay', 'standalone', 'minimal-ui'],
           orientation: 'portrait-primary',

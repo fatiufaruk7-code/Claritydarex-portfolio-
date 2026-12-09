@@ -5,10 +5,10 @@ import {
   Key,
   CheckCircle,
   ShieldCheck,
-  Shield,
   Sparkles,
   Star,
   Quote,
+  ArrowRight,
   type LucideIcon,
 } from 'lucide-react';
 import { COMMITMENTS_DATA, TESTIMONIALS_DATA } from '../data/testimonials';
@@ -33,24 +33,23 @@ export const TestimonialsSection: React.FC = () => {
   };
 
   return (
-    <section id="commitments" className="py-24 bg-[#090a0f] border-t border-slate-800/80 relative">
+    <section id="commitments" className="py-24 bg-[#080909] border-t border-[#292E2C] relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.5 }}
-          className="max-w-3xl mb-16"
+          transition={{ duration: 0.35 }}
+          className="max-w-3xl mb-14"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-950/60 border border-blue-800/40 text-xs font-mono text-blue-400 mb-4">
-            <Shield className="w-3.5 h-3.5" strokeWidth={1.5} />
-            <span>CLIENT COMMITMENT & GUARANTEES</span>
+          <div className="text-xs font-mono uppercase tracking-wider text-[#C8FF35] font-semibold mb-3">
+            Client Commitment &amp; Guarantees
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Our Work Ethic & Ironclad Project Guarantees.
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight text-balance">
+            Our Work Ethic &amp; Ironclad Project Guarantees.
           </h2>
-          <p className="mt-4 text-slate-300 text-base sm:text-lg">
+          <p className="mt-4 text-[#A1A8A5] text-base sm:text-lg leading-relaxed">
             We hold ourselves to transparent standards: direct communication with your engineer, milestone verification, and complete intellectual property ownership.
           </p>
         </motion.div>
@@ -62,36 +61,35 @@ export const TestimonialsSection: React.FC = () => {
             return (
               <motion.div
                 key={item.id}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-50px' }}
-                transition={{ duration: 0.4, delay: index * 0.08 }}
-                whileHover={{ y: -6, transition: { duration: 0.2 } }}
-                className="group bg-[#0e121a] border border-slate-800/90 rounded-2xl p-6 sm:p-7 flex flex-col justify-between hover:border-slate-700 transition-all shadow-lg hover:shadow-2xl hover:shadow-black/60"
+                transition={{ duration: 0.3, delay: index * 0.05 }}
+                className="group bg-[#171A1A] border border-[#292E2C] hover:border-[#C8FF35]/50 rounded-xl p-6 sm:p-7 flex flex-col justify-between transition-colors duration-200"
               >
                 <div>
                   <ClassicIcon
                     icon={icon}
                     size="md"
                     variant={variant}
-                    strokeWidth={1.35}
+                    strokeWidth={1.5}
                     className="mb-5"
                   />
 
-                  <div className="text-xs font-mono text-blue-400 mb-1">
+                  <div className="text-xs font-mono text-[#C8FF35] mb-1">
                     {item.subtitle}
                   </div>
-                  <h3 className="text-lg font-bold text-white mb-3 group-hover:text-blue-400 transition-colors">
+                  <h3 className="text-lg font-bold text-white mb-3 group-hover:text-[#C8FF35] transition-colors">
                     {item.title}
                   </h3>
-                  <p className="text-sm text-slate-300 leading-relaxed mb-6">
+                  <p className="text-sm text-[#A1A8A5] leading-relaxed mb-6">
                     {item.description}
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-slate-800/80">
-                  <div className="flex items-center gap-2 text-xs font-medium text-emerald-400">
-                    <CheckCircle className="w-3.5 h-3.5 shrink-0" strokeWidth={1.5} />
+                <div className="pt-4 border-t border-[#292E2C]">
+                  <div className="flex items-center gap-2 text-xs font-medium text-white">
+                    <CheckCircle className="w-3.5 h-3.5 text-[#C8FF35] shrink-0" strokeWidth={1.8} />
                     <span>{item.guarantee}</span>
                   </div>
                 </div>
@@ -102,13 +100,13 @@ export const TestimonialsSection: React.FC = () => {
 
         {/* Published Client Testimonials (if available) */}
         {testimonials.length > 0 && (
-          <div className="mt-16 pt-12 border-t border-slate-800/80 space-y-8">
+          <div className="mt-16 pt-12 border-t border-[#292E2C] space-y-8">
             <div className="max-w-2xl">
-              <span className="text-xs font-mono text-blue-400 uppercase tracking-wider font-semibold">
-                VERIFIED PARTNER FEEDBACK
+              <span className="text-xs font-mono text-[#C8FF35] uppercase tracking-wider font-semibold">
+                Verified Partner Feedback
               </span>
               <h3 className="text-2xl font-bold text-white tracking-tight mt-1">
-                Client Testimonials & Performance Endorsements
+                Client Testimonials &amp; Performance Endorsements
               </h3>
             </div>
 
@@ -116,40 +114,40 @@ export const TestimonialsSection: React.FC = () => {
               {testimonials.map((t) => (
                 <motion.div
                   key={t.id}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  className="bg-[#0e121a] border border-slate-800 rounded-2xl p-6 flex flex-col justify-between shadow-lg space-y-4"
+                  className="bg-[#171A1A] border border-[#292E2C] rounded-xl p-6 flex flex-col justify-between space-y-4"
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-1 text-amber-400">
+                      <div className="flex items-center gap-1 text-[#C8FF35]">
                         {Array.from({ length: 5 }).map((_, i) => (
                           <Star
                             key={i}
                             className={`w-4 h-4 ${
-                              i < t.rating ? 'fill-amber-400 text-amber-400' : 'text-slate-700'
+                              i < t.rating ? 'fill-[#C8FF35] text-[#C8FF35]' : 'text-[#292E2C]'
                             }`}
                           />
                         ))}
                       </div>
-                      <Quote className="w-6 h-6 text-blue-500/30" />
+                      <Quote className="w-5 h-5 text-[#292E2C]" />
                     </div>
 
-                    <p className="text-sm text-slate-300 italic leading-relaxed">
-                      "{t.quote}"
+                    <p className="text-sm text-[#A1A8A5] italic leading-relaxed">
+                      &ldquo;{t.quote}&rdquo;
                     </p>
                   </div>
 
-                  <div className="pt-4 border-t border-slate-800/80 flex items-center justify-between">
+                  <div className="pt-4 border-t border-[#292E2C] flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-full bg-blue-900/40 border border-blue-500/30 flex items-center justify-center text-xs font-bold text-blue-300">
+                      <div className="w-9 h-9 rounded-lg bg-[#202424] border border-[#292E2C] flex items-center justify-center text-xs font-bold text-[#C8FF35]">
                         {t.avatarText}
                       </div>
                       <div>
                         <h4 className="text-sm font-bold text-white">{t.clientName}</h4>
-                        <p className="text-xs text-slate-400">
-                          {t.clientRole} {t.company && `&bull; ${t.company}`}
+                        <p className="text-xs text-[#A1A8A5]">
+                          {t.clientRole} {t.company && `&middot; ${t.company}`}
                         </p>
                       </div>
                     </div>
@@ -162,28 +160,29 @@ export const TestimonialsSection: React.FC = () => {
 
         {/* Transparent Review Policy Banner */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-50px' }}
-          transition={{ duration: 0.5 }}
-          className="mt-12 p-5 rounded-2xl bg-gradient-to-r from-[#0d121c] via-[#0e1524] to-[#0d121c] border border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xl"
+          transition={{ duration: 0.35 }}
+          className="mt-12 p-6 rounded-xl bg-[#171A1A] border border-[#292E2C] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
         >
           <div className="flex items-center gap-3.5">
-            <ClassicIcon icon={Sparkles} size="sm" variant="sapphire" strokeWidth={1.4} />
+            <ClassicIcon icon={Sparkles} size="sm" variant="sapphire" strokeWidth={1.5} />
             <div>
               <h3 className="text-sm font-semibold text-white">
-                Darex Quality & Milestone Transparency Commitment
+                Darex Quality &amp; Milestone Transparency Commitment
               </h3>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <p className="text-xs text-[#A1A8A5] mt-0.5">
                 Every project is subject to milestone code reviews, automated CI verification, and guaranteed handover warranties.
               </p>
             </div>
           </div>
           <a
             href="#contact"
-            className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shadow-md shadow-blue-600/30 transition-all whitespace-nowrap cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#C8FF35] hover:bg-[#d6ff66] text-[#080909] text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
-            Start Your Project
+            <span>Start Your Project</span>
+            <ArrowRight className="w-3.5 h-3.5" strokeWidth={2} />
           </a>
         </motion.div>
       </div>
